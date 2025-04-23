@@ -9,7 +9,6 @@ public class SimpleClient {
     private final PrintStream out;
 
     public SimpleClient(Socket socket) throws IOException{
-        socket = new Socket("localhost", PORT);
         out = new PrintStream(socket.getOutputStream());
         in = new BufferedReader(new InputStreamReader(
                 socket.getInputStream()));
