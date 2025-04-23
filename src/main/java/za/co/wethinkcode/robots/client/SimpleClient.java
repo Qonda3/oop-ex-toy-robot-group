@@ -4,20 +4,26 @@ import java.net.*;
 import java.io.*;
 
 public class SimpleClient {
-    public static void main(String args[]) {
-        try (
-                Socket socket = new Socket("localhost", 5000);
-                PrintStream out = new PrintStream(socket.getOutputStream());
-                BufferedReader in = new BufferedReader(new InputStreamReader(
-                        socket.getInputStream()));
-        )
-        {
+    public static final int PORT = 5000;
+    private final BufferedReader in;
+    private final PrintStream out;
+
+    public SimpleClient(Socket socket) throws IOException{
+        socket = new Socket("localhost", PORT);
+        out = new PrintStream(socket.getOutputStream());
+        in = new BufferedReader(new InputStreamReader(
+                socket.getInputStream()));
+    }
+
+    public void connect(){
+        try {
             out.println("Hello WeThinkCode");
             out.flush();
             String messageFromServer = in.readLine();
             System.out.println("Response: "+messageFromServer);
         } catch (IOException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
     }
+
 }
