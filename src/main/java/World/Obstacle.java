@@ -11,7 +11,7 @@ public class Obstacle {
     // Check if given coordinates collide with this obstacle
     public boolean blocksPosition(int x, int y) {
         return x >= topLeftX &&
-                x < topLeftX + width && //Check if the coordinates collide with this obstacle
+                x < topLeftX + width && //Checks if coordinates are inside the obstacle
                 y >= topLeftY &&
                 y < topLeftY + height;
     }
