@@ -14,7 +14,6 @@ public class Server {
         System.out.println("Server running & waiting for client connections.");
         System.out.println("Welcome to Robot World");
         System.out.println("World size: " + world.getWidth() + "x" + world.getHeight());
-        System.out.println("Obstacles: " + world.getObstacles().size());
         while(true){
             try {
                 Socket socket = s.accept();
