@@ -8,6 +8,8 @@ public class CommandParser {
         switch (commandName) {
             case "quit":
                 return new QuitCommand();
+            case "dump":
+                return new DumpCommand();
             default:
                 return null;
         }
