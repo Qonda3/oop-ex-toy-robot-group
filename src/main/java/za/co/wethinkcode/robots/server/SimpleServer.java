@@ -9,8 +9,11 @@ public class SimpleServer implements Runnable {
     private final BufferedReader in;
     private final PrintStream out;
     private final String clientMachine;
+    private final World world;
 
-    public SimpleServer(Socket socket) throws IOException {
+
+    public SimpleServer(Socket socket, World world) throws IOException {
+        this.world = world;
         clientMachine = socket.getInetAddress().getHostName();
         System.out.println("Connection from " + clientMachine);
 
@@ -23,7 +26,10 @@ public class SimpleServer implements Runnable {
     public void run() {
         try {
             String messageFromClient;
-            while((messageFromClient = in.readLine()) != null) {
+            boolean running = true;
+
+            out.println("Welcome to Robot World! Type 'launch NAME' to launch a robot.");
+            while(running && (messageFromClient = in.readLine()) != null) {
                 System.out.println("Message \"" + messageFromClient + "\" from " + clientMachine);
                 out.println("Thanks for this message: "+messageFromClient);
             }

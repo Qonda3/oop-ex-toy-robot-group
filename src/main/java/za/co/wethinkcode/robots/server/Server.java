@@ -8,14 +8,18 @@ public class Server {
 
     public static void main(String[] args) throws ClassNotFoundException, IOException{
 
+        World world = new World();
+
         ServerSocket s = new ServerSocket(SimpleServer.PORT);
         System.out.println("Server running & waiting for client connections.");
+        System.out.println("Welcome to Robot World");
+        System.out.println("World size: " + world.getWidth() + "x" + world.getHeight());
         while(true){
             try {
                 Socket socket = s.accept();
                 System.out.println("Connection: " + socket);
 
-                Runnable r = new SimpleServer(socket);
+                Runnable r = new SimpleServer(socket, world);
                 Thread task = new Thread(r);
                 task.start();
             }catch(IOException ex){
