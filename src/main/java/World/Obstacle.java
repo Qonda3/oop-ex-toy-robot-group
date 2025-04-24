@@ -18,13 +18,7 @@ public class Obstacle {
 
 
     public String getType() {
-        return type; // gets the type of obstacle which is the "mountain"
-    }
+        return type; // Returns "MOUNTAIN"
 
-    // Simple string representation
-    @Override
-    public String toString() {
-        return String.format("%s at (%d,%d) size %dx%d",
-                type, topLeftX, topLeftY, width, height);
     }
 }
