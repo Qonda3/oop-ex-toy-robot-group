@@ -22,4 +22,10 @@ public class World {
         return height;
     }
 
+    public String dump() {
+        StringBuilder result = new StringBuilder();
+        result.append("World: ").append(width).append("x").append(height).append("\n");
+        return result.toString();
+    }
+
 }
