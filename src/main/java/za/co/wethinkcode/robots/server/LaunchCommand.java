@@ -23,4 +23,3 @@ public class LaunchCommand implements Command {
         return "Robot " + name + " already exists.";
     }
 }
-
