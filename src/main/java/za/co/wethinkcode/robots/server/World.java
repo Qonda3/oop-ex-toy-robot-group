@@ -4,6 +4,11 @@ public class World {
     private final int width;
     private final int height;
 
+    public static final int DEFAULT_WIDTH = 20;
+    public static int DEFAULT_HEIGHT = 20;
+
+    public World(){ this(DEFAULT_WIDTH, DEFAULT_HEIGHT); }
+
     public World(int width, int height) {
         this.width = width;
         this.height = height;
