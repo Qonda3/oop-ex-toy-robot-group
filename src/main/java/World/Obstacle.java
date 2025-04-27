@@ -9,6 +9,9 @@ public class Obstacle {
     private final int height = 5;
 
     // Check if given coordinates collide with this obstacle
+    
+    // TODO: error handling
+    
     public boolean blocksPosition(int x, int y) {
         return x >= topLeftX &&
                 x < topLeftX + width && //Checks if coordinates are inside the obstacle
