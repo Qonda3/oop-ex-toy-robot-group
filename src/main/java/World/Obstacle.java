@@ -1,24 +1,19 @@
 package World;
 
 public class Obstacle {
-
+    // Hard-coded properties
     private final String type = "MOUNTAIN";
-    private final int topLeftX = 10;
-    private final int topLeftY = 10;
-    private final int width = 5;
-    private final int height = 5;
+    private final int x = 10, y = 10;
+    private final int width = 5, height = 5;
 
-    // Check if given coordinates collide with this obstacle
-    public boolean blocksPosition(int x, int y) {
-        return x >= topLeftX &&
-                x < topLeftX + width && //Checks if coordinates are inside the obstacle
-                y >= topLeftY &&
-                y < topLeftY + height;
+    // Core functionality (essential)
+    public boolean isAt(int checkX, int checkY) {
+        return checkX >= x && checkX < x + width &&
+                checkY >= y && checkY < y + height;
     }
 
 
-    public String getType() {
-        return type; // Returns "MOUNTAIN"
-
+    public String getInfo() {  //needed when you want to print the obstacle
+        return type + " at (" + x + "," + y + ") size " + width + "x" + height;
     }
 }
