@@ -1,13 +1,27 @@
 package za.co.wethinkcode.robots.server;
 
+// The state command returns the current status and attributes of a robot
 public class StateCommand implements Command {
+    // This method executes the state command and returns a formatted string
+    // containing all the robot's current state information
     @Override
     public String execute(World world, Robot robot) {
+        // Build and return a string containing the robot's state information
+        // The string is formatted with multiple lines for readability
         return "State: " +
+                // Position shows the robot's current X,Y coordinates in the world
                 "\n  Position: (" + robot.getX() + "," + robot.getY() + ")" +
+
+                // Direction shows which way the robot is facing (NORTH, EAST, SOUTH, WEST)
                 "\n  Direction: " + robot.getDirection() +
+
+                // This will be implemented in iteration 3
                 "\n  Shield: 5" +  // Default value
+
+                // This represents how many shots the robot has remaining
                 "\n  Shots: 10" +  // Default value
+
+                // Status - currently using a default value of NORMAL
                 "\n  Status: NORMAL";  // Default value
     }
 }
