@@ -1,46 +1,79 @@
+
 package za.co.wethinkcode.robots.server;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 
+/**
+ * Represents a robot with a name, position, direction, status,
+ * and command history within a bounded 2D grid.
+ */
 public class Robot {
     private final Position TOP_LEFT = new Position(-100, 200);
     private final Position BOTTOM_RIGHT = new Position(100, -200);
     private String status;
-    private final String name;
-    //public static boolean blocked;
+    private String name;
     private Position position;
     private Direction currentDirection;
     private ArrayList<String> history = new ArrayList<String>();
 
+    /**
+     * Constructs a new Robot with the given name.
+     * Initializes direction to NORTH, position to (0,0), and status to "Ready".
+     *
+     * @param name the name of the robot
+     */
     public Robot(String name) {
         this.name = name;
         currentDirection = Direction.NORTH;
         status = "Ready";
-        //blocked = true;
         position = new Position(0,0);
-
-
     }
 
+    /**
+     * Returns the name of the robot.
+     *
+     * @return the robot's name
+     */
     public String getName(){
         return this.name;
     }
 
+    /**
+     * Prints the current status of the robot.
+     */
     public void getStatus(){
         System.out.println(status);
     }
+
+    /**
+     * Sets the robot's status to the provided value.
+     *
+     * @param newStatus the new status
+     */
     public void setStatus(String newStatus){
         this.status = newStatus;
     }
 
+    /**
+     * Returns the current position of the robot.
+     *
+     * @return the robot's position
+     */
     public Position getPosition(){
         return this.position;
     }
+
+    /**
+     * Attempts to move the robot a number of steps in the current direction.
+     * Checks that the new position is within the allowed boundaries.
+     *
+     * @param steps the number of steps to move
+     * @return true if the position was updated successfully, false otherwise
+     */
     public boolean updatePosition(int steps){
         int newX = this.position.getX();
         int newY = this.position.getY();
-
 
         if (Direction.NORTH.equals(this.currentDirection)) {
             newY = newY + steps;
@@ -58,21 +91,46 @@ public class Robot {
             return true;
         }
         return false;
-
     }
 
+    /**
+     * Returns the current direction the robot is facing.
+     *
+     * @return the robot's current direction
+     */
     public Direction getCurrentDirection(){
         return this.currentDirection;
     }
-    public void setDirection(Direction newDirection) { this.currentDirection = newDirection;}
 
-    public ArrayList<String> getHistory(){ return history;}
+    /**
+     * Sets the robot's direction to the given direction.
+     *
+     * @param newDirection the new direction to face
+     */
+    public void setDirection(Direction newDirection) {
+        this.currentDirection = newDirection;
+    }
+
+    /**
+     * Returns the history of accepted movement commands.
+     *
+     * @return the command history list
+     */
+    public ArrayList<String> getHistory(){
+        return history;
+    }
+
+    /**
+     * Updates the history with the given command if it is a recognized movement command.
+     *
+     * @param command the command to record
+     */
     public void updateHistory(String command){
         String[] commandArray = {"forward", "left", "right", "back"};
         if (Arrays.toString(commandArray).contains((command.split(" ")[0]))) {
             this.history.add(command);
         }
     }
-
-
 }
+
+
