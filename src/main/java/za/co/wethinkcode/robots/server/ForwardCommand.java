@@ -1,4 +1,4 @@
-package World;
+package za.co.wethinkcode.robots.server;
 
 public class ForwardCommand {
     public static boolean execute(Robot target, String argument) {

@@ -1,4 +1,4 @@
-package World;
+package za.co.wethinkcode.robots.server;
 
 public class LeftCommand extends Command{
     public static boolean execute(Robot target) {
