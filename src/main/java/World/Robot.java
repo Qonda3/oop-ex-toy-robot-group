@@ -5,7 +5,7 @@ public class Robot {
     private final Position BOTTOM_RIGHT = new Position(100, -200);
     private String status;
     private final String name;
-    public static boolean blocked;
+    //public static boolean blocked;
     private Position position;
     private Direction currentDirection;
 
@@ -13,7 +13,7 @@ public class Robot {
         this.name = name;
         currentDirection = Direction.NORTH;
         status = "Ready";
-        blocked = true;
+        //blocked = true;
         position = new Position(0,0);
 
 
