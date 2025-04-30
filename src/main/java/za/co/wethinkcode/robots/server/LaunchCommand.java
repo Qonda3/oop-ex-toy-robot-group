@@ -25,7 +25,7 @@ public class LaunchCommand implements Command {
         if (robot == null) {
 
             // Create a new robot with the specified name at the origin (0,0)
-            Robot newRobot = new Robot(name, 0, 0); // Start at origin
+            Robot newRobot = new Robot(name); // Start at origin
             // Attempt to add the robot to the world
 
             // The world.addRobot method handles checking for name uniqueness

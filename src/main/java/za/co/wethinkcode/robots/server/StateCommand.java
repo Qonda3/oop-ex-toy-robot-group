@@ -18,10 +18,10 @@ public class StateCommand implements Command {
 
         return "State: " +
                 // Position shows the robot's current X,Y coordinates in the world
-                "\n  Position: (" + robot.getX() + "," + robot.getY() + ")" +
+                "\n  Position: (" + robot.getPosition().getX() + "," + robot.getPosition().getY() + ")" +
 
                 // Direction shows which way the robot is facing (NORTH, EAST, SOUTH, WEST)
-                "\n  Direction: " + robot.getDirection() +
+                "\n  Direction: " + robot.getCurrentDirection() +
 
                 // This will be implemented in iteration 3
                 "\n  Shield: 5" +  // Default value
