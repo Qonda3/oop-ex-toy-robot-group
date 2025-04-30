@@ -13,6 +13,7 @@ public class SimpleClient {
         in = new BufferedReader(new InputStreamReader(
                 socket.getInputStream()));
         userInput = new BufferedReader(new InputStreamReader(System.in));
+
         // Read and display welcome message
         String welcomeMessage = in.readLine();
         System.out.println("Server: " + welcomeMessage);
@@ -36,16 +37,22 @@ public class SimpleClient {
                 out.flush();
 
                 String messageFromServer = in.readLine();
-                System.out.println("Response: "+messageFromServer);
+                System.out.println("Server: " + messageFromServer);
+
+                // Handle multi-line responses
+                if (messageFromServer.contains("\n")) {
+                    String line;
+                    while ((line = in.readLine()) != null && !line.isEmpty()) {
+                        System.out.println("Server: " + line);
+                    }
+                }
 
                 if (inputLine.equalsIgnoreCase("quit")){
                     running = false;
                 }
-
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
     }
-
 }

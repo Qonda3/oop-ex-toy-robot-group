@@ -7,13 +7,15 @@ import java.io.*;
 public class Server {
 
     public static void main(String[] args) throws ClassNotFoundException, IOException{
-
+        // Create a single world instance to be shared by all clients
         World world = new World();
 
         ServerSocket s = new ServerSocket(SimpleServer.PORT);
         System.out.println("Server running & waiting for client connections.");
         System.out.println("Welcome to Robot World");
         System.out.println("World size: " + world.getWidth() + "x" + world.getHeight());
+        System.out.println("Obstacles: " + world.getObstacles().size());
+
         while(true){
             try {
                 Socket socket = s.accept();
@@ -26,7 +28,6 @@ public class Server {
                 ex.printStackTrace();
             }
         }
-
     }
 
     // The following initialisation is REQUIRED for `flow` monitoring.
@@ -34,6 +35,5 @@ public class Server {
     static {
         new Recorder().logRun();
     }
-
 }
 
