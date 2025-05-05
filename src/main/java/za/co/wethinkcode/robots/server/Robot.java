@@ -10,12 +10,12 @@ public class Robot {
     private final String name;
     //public static boolean blocked;
     private Position position;
-    private Direction currentDirection;
+    private Direction currentDirection = Direction.NORTH;
     private ArrayList<String> history = new ArrayList<String>();
 
     public Robot(String name) {
         this.name = name;
-        currentDirection = Direction.NORTH;
+        //currentDirection = Direction.NORTH;
         status = "Ready";
         //blocked = true;
         position = new Position(0,0);

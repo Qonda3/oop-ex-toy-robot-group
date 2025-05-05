@@ -40,7 +40,7 @@ public class SimpleClient {
                 System.out.println("Server: " + messageFromServer);
 
                 // Handle multi-line responses
-                if (messageFromServer.contains("\n")) {
+                if (messageFromServer != null && messageFromServer.contains("\n")) {
                     String line;
                     while ((line = in.readLine()) != null && !line.isEmpty()) {
                         System.out.println("Server: " + line);
