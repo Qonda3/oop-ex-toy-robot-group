@@ -40,9 +40,13 @@ public class SimpleClient {
                 System.out.println("Server: " + messageFromServer);
 
                 // Handle multi-line responses
-                if (messageFromServer != null && messageFromServer.contains("\n")) {
+                if (inputLine.equalsIgnoreCase("state") ||
+                        inputLine.equalsIgnoreCase("look") ||
+                        inputLine.equalsIgnoreCase("dump") ||
+                        inputLine.equalsIgnoreCase("robots")) {
                     String line;
-                    while ((line = in.readLine()) != null && !line.isEmpty()) {
+                    while ( in.ready() && (line = in.readLine()) != null) {
+                        if (line.isEmpty()) break;
                         System.out.println("Server: " + line);
                     }
                 }
