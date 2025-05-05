@@ -74,5 +74,14 @@ public class Robot {
         }
     }
 
+    @Override
+    public String toString() {
+        return "Robot{" +
+                "name='" + name + '\'' +
+                ", position=(" + this.getPosition().getX() + "," + this.getPosition().getY() + ")" +
+                ", direction=" + this.currentDirection +
+                '}';
+    }
+
 
 }
