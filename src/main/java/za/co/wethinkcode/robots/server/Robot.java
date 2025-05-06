@@ -4,6 +4,8 @@ package za.co.wethinkcode.robots.server;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+import javax.swing.text.Position;
+
 /**
  * Represents a robot with a name, position, direction, status,
  * and command history within a bounded 2D grid.
@@ -14,8 +16,8 @@ public class Robot {
     private String status;
     private String name;
     private Position position;
-    private Direction currentDirection;
     private ArrayList<String> history = new ArrayList<String>();
+    private Direction currentDirection = Direction.NORTH;
 
     /**
      * Constructs a new Robot with the given name.
@@ -25,7 +27,6 @@ public class Robot {
      */
     public Robot(String name) {
         this.name = name;
-        currentDirection = Direction.NORTH;
         status = "Ready";
         position = new Position(0,0);
     }
@@ -131,6 +132,15 @@ public class Robot {
             this.history.add(command);
         }
     }
+    @Override
+    public String toString() {
+        return "Robot{" +
+                "name='" + name + '\'' +
+                ", position=(" + this.getPosition().getX() + "," + this.getPosition().getY() + ")" +
+                ", direction=" + this.currentDirection +
+                '}';
+    }
+
 }
 
 
