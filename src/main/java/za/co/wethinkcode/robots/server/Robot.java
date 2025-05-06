@@ -132,6 +132,13 @@ public class Robot {
             this.history.add(command);
         }
     }
+        /**
+     * Returns a string representation of the robot object.
+     * This includes the robot's name, current position (x, y),
+     * and the direction it is facing.
+     *
+     * @return a formatted string describing the robot's current state
+     */
     @Override
     public String toString() {
         return "Robot{" +
@@ -140,6 +147,7 @@ public class Robot {
                 ", direction=" + this.currentDirection +
                 '}';
     }
+
 
 }
 
