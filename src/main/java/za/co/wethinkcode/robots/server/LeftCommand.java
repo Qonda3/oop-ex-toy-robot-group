@@ -1,11 +1,23 @@
 package za.co.wethinkcode.robots.server;
 
-public class LeftCommand extends Command{
+/**
+ * Represents a command to turn the robot 90 degrees to the left (counter-clockwise).
+ */
+public class LeftCommand extends Command {
+
+    /**
+     * Executes the left turn command on the given robot.
+     * Updates the robot's direction by rotating it 90 degrees to the left,
+     * and sets the robot's status message accordingly.
+     *
+     * @param target the robot to apply the command to
+     * @return true indicating the command was successfully executed
+     */
     public static boolean execute(Robot target) {
-        Direction direction = target.getCurrentDirection(); // TODO: create a getDirection method in the Robot class
+        Direction direction = target.getCurrentDirection();
         switch (direction) {
-            case NORTH :
-                target.setDirection(Direction.WEST); // TODO: create a setDirection method in the Robot class
+            case NORTH:
+                target.setDirection(Direction.WEST);
                 break;
             case EAST:
                 target.setDirection(Direction.NORTH);
@@ -17,8 +29,7 @@ public class LeftCommand extends Command{
                 target.setDirection(Direction.EAST);
                 break;
         }
-        target.setStatus("Robot turned left."); //TODO: create a setStatus method in the Robot class
+        target.setStatus("Robot turned left.");
         return true;
     }
 }
-
