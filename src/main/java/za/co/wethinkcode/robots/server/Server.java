@@ -44,7 +44,16 @@ public class Server {
     /**
      * Handles commands entered directly on the server console
      */
-    private static void handleServerConsole(World world, ServerSocket serverSocket){
+    private static void handleServerConsole(World world, ServerSocket serverSocket) throws IOException {
+        BufferedReader consoleReader = new BufferedReader(new InputStreamReader(System.in));
+        while (running){
+            System.out.println("Server>>> ");
+            String commandString = consoleReader.readLine();
+
+            if (commandString == null) {
+                break;
+            }
+        }
 
     }
 
