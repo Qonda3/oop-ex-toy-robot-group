@@ -3,6 +3,7 @@ package za.co.wethinkcode.robots.server;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Random;
 
 import javax.swing.text.Position;
 
@@ -13,8 +14,18 @@ import javax.swing.text.Position;
 public class Robot {
     private final Position TOP_LEFT = new Position(-100, 200);
     private final Position BOTTOM_RIGHT = new Position(100, -200);
+    public static final Position CENTRE = new Position(0,0);
+    
+    
+    
+    Random random = new Random();
+    private int x_coordinate = random.nextInt(-100,100);
+    private int y_coordinate = random.nextInt(-200, 200);
+
+    
     private String status;
     private String name;
+    
     private Position position;
     private ArrayList<String> history = new ArrayList<String>();
     private Direction currentDirection = Direction.NORTH;
@@ -27,8 +38,8 @@ public class Robot {
      */
     public Robot(String name) {
         this.name = name;
-        status = "Ready";
-        position = new Position(0,0);
+        this.status = "Ready";
+        this.position = new Position(x_coordinate,y_coordinate);
     }
 
     /**
