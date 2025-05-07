@@ -8,7 +8,7 @@ import java.util.List;
 
 public class Server {
     private static boolean running = true;
-    private static final List<Thread> clientThreads = new ArrayList<>;
+    private static final List<Thread> clientThreads = new ArrayList<>();
 
     public static void main(String[] args) throws ClassNotFoundException, IOException{
         // Create a single world instance to be shared by all clients
@@ -21,7 +21,13 @@ public class Server {
         System.out.println("Obstacles: " + world.getObstacles().size());
 
         //Start a separate thread for handling server console commands
-        Thread consoleThread = new Thread(() -> handleServerConsole(world, serverSocket));
+        Thread consoleThread = new Thread(() -> {
+            try {
+                handleServerConsole(world, s);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        });
         consoleThread.setDaemon(true); // Make it a daemon thread so it doesn't prevent JVM shutdown
         consoleThread.start();
 
