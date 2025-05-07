@@ -3,8 +3,12 @@ package za.co.wethinkcode.robots.server;
 import za.co.wethinkcode.flow.Recorder;
 import java.net.*;
 import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Server {
+    private static boolean running = true;
+    private static final List<Thread> clientThreads = new ArrayList<>;
 
     public static void main(String[] args) throws ClassNotFoundException, IOException{
         // Create a single world instance to be shared by all clients
@@ -16,11 +20,18 @@ public class Server {
         System.out.println("World size: " + world.getWidth() + "x" + world.getHeight());
         System.out.println("Obstacles: " + world.getObstacles().size());
 
+        //Start a separate thread for handling server console commands
+        Thread consoleThread = new Thread(() -> handleServerConsole(world, serverSocket));
+        consoleThread.setDaemon(true); // Make it a daemon thread so it doesn't prevent JVM shutdown
+        consoleThread.start();
+
+
         while(true){
             try {
                 Socket socket = s.accept();
                 System.out.println("Connection: " + socket);
 
+                // Create a new thread for each client
                 Runnable r = new SimpleServer(socket, world);
                 Thread task = new Thread(r);
                 task.start();
@@ -28,6 +39,13 @@ public class Server {
                 ex.printStackTrace();
             }
         }
+    }
+
+    /**
+     * Handles commands entered directly on the server console
+     */
+    private static void handleServerConsole(World world, ServerSocket serverSocket){
+
     }
 
     // The following initialisation is REQUIRED for `flow` monitoring.
