@@ -25,6 +25,7 @@ public class Robot {
     
     private String status;
     private String name;
+    private boolean reloading;
     
     private Position position;
     private ArrayList<String> history = new ArrayList<String>();
@@ -40,6 +41,7 @@ public class Robot {
         this.name = name;
         this.status = "Ready";
         this.position = new Position(x_coordinate,y_coordinate);
+        this.reloading = false;
     }
 
     /**
@@ -130,6 +132,14 @@ public class Robot {
      */
     public ArrayList<String> getHistory(){
         return history;
+    }
+    public boolean isReloading(){
+        return this.reloading;
+    }
+
+    public boolean setReloading(boolean reloading){
+        this.reloading = reloading;
+
     }
 
     /**
