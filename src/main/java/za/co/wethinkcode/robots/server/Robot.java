@@ -26,6 +26,7 @@ public class Robot {
     private String status;
     private String name;
     private boolean reloading;
+    private boolean repairing;
     
     private Position position;
     private ArrayList<String> history = new ArrayList<String>();
@@ -42,6 +43,7 @@ public class Robot {
         this.status = "Ready";
         this.position = new Position(x_coordinate,y_coordinate);
         this.reloading = false;
+        this.repairing = false;
     }
 
     /**
@@ -137,10 +139,17 @@ public class Robot {
         return this.reloading;
     }
 
-    public boolean setReloading(boolean reloading){
+    public void setReloading(boolean reloading){
         this.reloading = reloading;
 
     }
+    public boolean isRepairing() {
+        return repairing;
+    }
+    public void setRepairing(boolan repairing){
+        this.repairing = repairing;
+    }
+
 
     /**
      * Updates the history with the given command if it is a recognized movement command.
