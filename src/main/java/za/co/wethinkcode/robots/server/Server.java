@@ -59,6 +59,16 @@ public class Server {
             if (commandString == null) {
                 break;
             }
+
+            Command command = CommandParser.parseServerCommand(commandString);
+
+            if (command == null){
+                System.out.println("Unknown command. Available commands: quit, robots, dump");
+                continue;
+            }
+
+            String result = command.execute(world, null);
+            System.out.println(result);
         }
 
     }

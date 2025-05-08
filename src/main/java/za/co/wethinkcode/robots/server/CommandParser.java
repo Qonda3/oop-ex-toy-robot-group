@@ -37,7 +37,7 @@ public class CommandParser {
             case "dump":
                 return new DumpCommand();
             default:
-                return null; // Unknown command
+                return null;
         }
     }
 }
