@@ -35,7 +35,7 @@ public class Server {
         while(true){
             try {
                 Socket socket = s.accept();
-                System.out.println("Connection: " + socket);
+                System.out.println("\nConnection: " + socket);
 
                 // Create a new thread for each client
                 Runnable r = new SimpleServer(socket, world);
@@ -53,7 +53,7 @@ public class Server {
     private static void handleServerConsole(World world, ServerSocket serverSocket) throws IOException {
         BufferedReader consoleReader = new BufferedReader(new InputStreamReader(System.in));
         while (running){
-            System.out.println("Server>>> ");
+            System.out.print(">> ");
             String commandString = consoleReader.readLine();
 
             if (commandString == null) {
@@ -69,6 +69,25 @@ public class Server {
 
             String result = command.execute(world, null);
             System.out.println(result);
+
+            if (command instanceof QuitCommand) {
+                running = false;
+
+                try {
+                    serverSocket.close();
+                } catch (IOException e) {
+                    System.err.println("Error closing server socket: " + e.getMessage());
+                }
+
+                synchronized (clientThreads) {
+                    for (Thread thread : clientThreads) {
+                        thread.interrupt();
+                    }
+                }
+
+                System.out.println("Server shutting down...");
+                System.exit(0);
+            }
         }
 
     }

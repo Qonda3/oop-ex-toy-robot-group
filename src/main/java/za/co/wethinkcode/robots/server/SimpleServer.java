@@ -11,9 +11,11 @@ public class SimpleServer implements Runnable {
     private final String clientMachine;
     private final World world;
     private Robot currentRobot;
+    private final Socket socket;
 
     public SimpleServer(Socket socket, World world) throws IOException {
         this.world = world;
+        this.socket = socket;
         clientMachine = socket.getInetAddress().getHostName();
         System.out.println("Connection from " + clientMachine);
 
@@ -31,8 +33,9 @@ public class SimpleServer implements Runnable {
             // Welcome message
             out.println("Welcome to Robot World! Type 'launch NAME' to launch a robot.");
 
-            while(running && (messageFromClient = in.readLine()) != null) {
+            while(running && !socket.isClosed() && (messageFromClient = in.readLine()) != null) {
                 System.out.println("Message \"" + messageFromClient + "\" from " + clientMachine);
+                System.out.print(">> ");
 
                 // Parse and execute command
                 Command command = CommandParser.parse(messageFromClient);
