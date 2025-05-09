@@ -31,18 +31,27 @@ public class Server {
         consoleThread.setDaemon(true); // Make it a daemon thread so it doesn't prevent JVM shutdown
         consoleThread.start();
 
+        try {
+            while (true) {
+                try {
+                    Socket socket = s.accept();
+                    System.out.println("\nConnection: " + socket);
 
-        while(true){
-            try {
-                Socket socket = s.accept();
-                System.out.println("\nConnection: " + socket);
-
-                // Create a new thread for each client
-                Runnable r = new SimpleServer(socket, world);
-                Thread task = new Thread(r);
-                task.start();
-            }catch(IOException ex){
-                ex.printStackTrace();
+                    // Create a new thread for each client
+                    Runnable r = new SimpleServer(socket, world);
+                    Thread task = new Thread(r);
+                    task.start();
+                }catch (SocketException ex) {
+                    System.out.println("Server socket closed. Exiting accept loop.");
+                    break;
+                } catch (IOException ex) {
+                    ex.printStackTrace();
+                }
+            }
+        } finally {
+            if (!s.isClosed()) {
+                running = false;
+                s.close();
             }
         }
     }

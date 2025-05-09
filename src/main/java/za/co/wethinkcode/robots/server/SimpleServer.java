@@ -82,6 +82,11 @@ public class SimpleServer implements Runnable {
 
     private void closeQuietly() {
         try { in.close(); out.close();
-        } catch(IOException ex) {}
+            if (!socket.isClosed()){
+                socket.close();
+            }
+        } catch(IOException ex) {
+            System.err.println("Error closing client connection: " + ex.getMessage());
+        }
     }
 }
