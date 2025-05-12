@@ -3,7 +3,11 @@ package za.co.wethinkcode.robots.server;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.Random;
+import org.json.JSONObject;
+
+import netscape.javascript.JSObject;
 
 import javax.swing.text.Position;
 
@@ -176,6 +180,14 @@ public class Robot {
                 ", position=(" + this.getPosition().getX() + "," + this.getPosition().getY() + ")" +
                 ", direction=" + this.currentDirection +
                 '}';
+    }
+
+    public JSObject getState(){
+        JSONObject state = new JSONObject(new LinkedHashMap<>());
+        state.put("position", this.getPosition());
+        state.put("direction", this.getCurrentDirection());
+        state.put("status", this.status);
+        return state;
     }
 
 
