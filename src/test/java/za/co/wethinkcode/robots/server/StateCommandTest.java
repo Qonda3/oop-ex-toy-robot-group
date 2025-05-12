@@ -1,40 +1,47 @@
-package za.co.wethinkcode.robots.server;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import za.co.wethinkcode.robots.server.*;
 
-import org.junit.jupiter.api.*;
-import org.mockito.*;
-
-import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-class StateCommandTest {
+public class StateCommandTest {
 
-    @Mock private Robot mockRobot;
-
+    private World world;
+    private Robot robot;
     private StateCommand stateCommand;
 
     @BeforeEach
-    void setUp() {
-        MockitoAnnotations.openMocks(this); // Initializes the mock objects
+    public void setup() {
+        world = new World();
+        robot = new Robot("TestBot");
         stateCommand = new StateCommand();
     }
 
     @Test
-    void testExecute() {
-        // Simulate robot's state using Mockito
-        when(mockRobot.getPosition().getX()).thenReturn(5);
-        when(mockRobot.getPosition().getY()).thenReturn(10);
+    public void testStateCommandOutputWithDefaults() {
+        String result = stateCommand.execute(world, robot);
 
-        // Execute the StateCommand
-        String result = stateCommand.execute(null, mockRobot);  // The world argument is not used here
-
-        // Verify the expected output format and values
-        assertEquals("State: \n  Position: (5,10)\n  Direction: North\n  Shield: 5\n  Shots: 10\n  Status: NORMAL", result);
+        // Validate basic parts of the response
+        assertTrue(result.contains("Position: (0,0)"));
+        assertTrue(result.contains("Direction: NORTH"));
+        assertTrue(result.contains("Shield: 5"));
+        assertTrue(result.contains("Shots: 10"));
+        assertTrue(result.contains("Status: NORMAL"));
     }
 
-    @AfterEach
-    void tearDown() {
-        // Cleanup after each test
-        stateCommand = null;
+    @Test
+    public void testStateCommandAfterPositionChange() {
+        robot.updatePosition(10);  // Moves NORTH by default
+        String result = stateCommand.execute(world, robot);
+        assertTrue(result.contains("Position: (0,10)"));
+    }
+
+    @Test
+    public void testStateCommandAfterDirectionChange() {
+        robot.setDirection(Direction.EAST);
+        String result = stateCommand.execute(world, robot);
+        assertTrue(result.contains("Direction: EAST"));
     }
 }
+
 
