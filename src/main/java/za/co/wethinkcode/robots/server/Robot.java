@@ -8,19 +8,14 @@ public class Robot {
     private final Position BOTTOM_RIGHT = new Position(100, -200);
     private String status;
     private final String name;
-    //public static boolean blocked;
     private Position position;
     private Direction currentDirection = Direction.NORTH;
     private ArrayList<String> history = new ArrayList<String>();
 
     public Robot(String name) {
         this.name = name;
-        //currentDirection = Direction.NORTH;
         status = "Ready";
-        //blocked = true;
         position = new Position(0,0);
-
-
     }
 
     public String getName(){
@@ -30,6 +25,7 @@ public class Robot {
     public void getStatus(){
         System.out.println(status);
     }
+
     public void setStatus(String newStatus){
         this.status = newStatus;
     }
@@ -37,10 +33,10 @@ public class Robot {
     public Position getPosition(){
         return this.position;
     }
+
     public boolean updatePosition(int steps){
         int newX = this.position.getX();
         int newY = this.position.getY();
-
 
         if (Direction.NORTH.equals(this.currentDirection)) {
             newY = newY + steps;
@@ -53,20 +49,25 @@ public class Robot {
         }
 
         Position newPosition = new Position(newX, newY);
-        if (newPosition.isIn(TOP_LEFT,BOTTOM_RIGHT)){
+        if (newPosition.isIn(TOP_LEFT, BOTTOM_RIGHT)) {
             this.position = newPosition;
             return true;
         }
         return false;
-
     }
 
     public Direction getCurrentDirection(){
         return this.currentDirection;
     }
-    public void setDirection(Direction newDirection) { this.currentDirection = newDirection;}
 
-    public ArrayList<String> getHistory(){ return history;}
+    public void setDirection(Direction newDirection) {
+        this.currentDirection = newDirection;
+    }
+
+    public ArrayList<String> getHistory(){
+        return history;
+    }
+
     public void updateHistory(String command){
         String[] commandArray = {"forward", "left", "right", "back"};
         if (Arrays.toString(commandArray).contains((command.split(" ")[0]))) {
@@ -82,4 +83,10 @@ public class Robot {
                 ", direction=" + this.currentDirection +
                 '}';
     }
+
+    public boolean isActive() {
+        return this.status.equalsIgnoreCase("Ready") || this.status.equalsIgnoreCase("Active");
+    }
 }
+
+
