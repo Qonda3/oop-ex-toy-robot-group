@@ -82,6 +82,4 @@ public class Robot {
                 ", direction=" + this.currentDirection +
                 '}';
     }
-
-
 }
