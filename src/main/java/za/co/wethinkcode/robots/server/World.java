@@ -127,6 +127,17 @@ public class World {
                     break;
                 }
             }
+
+            for (Robot otherRobot : robots.values()) {
+                if (otherRobot.getName().equals(currentRobot.getName())) continue;
+
+                if (otherRobot.getPosition().getX() == checkX &&
+                        otherRobot.getPosition().getY() == checkY) {
+                    visibleObjects.add("Robot " + otherRobot.getName() + " at position (" +
+                            checkX + "," + checkY + ") " + distance + " steps " + direction);
+                    break;
+                }
+            }
         }
     }
 }
