@@ -106,6 +106,9 @@ public class World {
         int robotY = robot.getPosition().getY();
 
         checkDirection(visibleObjects, robotX, robotY, 0, 1, "NORTH", robot);
+        checkDirection(visibleObjects, robotX, robotY, 0, -1, "SOUTH", robot);
+        checkDirection(visibleObjects, robotX, robotY, 1, 0, "EAST", robot);
+        checkDirection(visibleObjects, robotX, robotY, -1, 0, "WEST", robot);
 
         return visibleObjects;
     }
