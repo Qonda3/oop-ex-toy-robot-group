@@ -124,14 +124,19 @@ public class World {
                 break;
             }
 
+            boolean blocked = false;
+
             for (Obstacle obstacle : obstacles) {
                 if (Math.abs(checkX - obstacle.getX()) < obstacle.getSize() &&
                         Math.abs(checkY - obstacle.getY()) < obstacle.getSize()) {
                     visibleObjects.add("Obstacle at position (" + obstacle.getX() + "," +
                             obstacle.getY() + ") " + distance + " steps " + direction);
+                    blocked = true;
                     break;
                 }
             }
+
+            if (blocked) break;
 
             for (Robot otherRobot : robots.values()) {
                 if (otherRobot.getName().equals(currentRobot.getName())) continue;
@@ -140,9 +145,12 @@ public class World {
                         otherRobot.getPosition().getY() == checkY) {
                     visibleObjects.add("Robot " + otherRobot.getName() + " at position (" +
                             checkX + "," + checkY + ") " + distance + " steps " + direction);
+                    blocked = true;
                     break;
                 }
             }
+
+            if (blocked) break;
         }
     }
-}
+
