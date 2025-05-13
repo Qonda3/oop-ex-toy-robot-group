@@ -118,4 +118,14 @@ public class World {
 
         return visibleObjects;
     }
+
+    private void checkDirection(List<String> visibleObjects, int robotX, int robotY,
+                                int dx, int dy, String direction, Robot currentRobot) {
+        for (int distance = 1; distance <= MAX_VISIBILITY; distance++) {
+            int checkX = robotX + (dx * distance);
+            int checkY = robotY + (dy * distance);
+
+            visibleObjects.add("Scanned position (" + checkX + "," + checkY + ") " + distance + " steps " + direction);
+        }
+    }
 }
