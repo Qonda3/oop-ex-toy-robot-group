@@ -119,7 +119,14 @@ public class World {
             int checkX = robotX + (dx * distance);
             int checkY = robotY + (dy * distance);
 
-            visibleObjects.add("Scanned position (" + checkX + "," + checkY + ") " + distance + " steps " + direction);
+            for (Obstacle obstacle : obstacles) {
+                if (Math.abs(checkX - obstacle.getX()) < obstacle.getSize() &&
+                        Math.abs(checkY - obstacle.getY()) < obstacle.getSize()) {
+                    visibleObjects.add("Obstacle at position (" + obstacle.getX() + "," +
+                            obstacle.getY() + ") " + distance + " steps " + direction);
+                    break;
+                }
+            }
         }
     }
 }
