@@ -105,16 +105,7 @@ public class World {
         int robotX = robot.getPosition().getX();
         int robotY = robot.getPosition().getY();
 
-        for (Obstacle obstacle : obstacles) {
-            visibleObjects.add("Obstacle at position (" + obstacle.getX() + "," + obstacle.getY() + ")");
-        }
-
-        for (Robot otherRobot : robots.values()) {
-            if (!otherRobot.getName().equals(robot.getName())) {
-                visibleObjects.add("Robot " + otherRobot.getName() + " at position (" +
-                        otherRobot.getPosition().getX() + "," + otherRobot.getPosition().getY() + ")");
-            }
-        }
+        checkDirection(visibleObjects, robotX, robotY, 0, 1, "NORTH", robot);
 
         return visibleObjects;
     }
