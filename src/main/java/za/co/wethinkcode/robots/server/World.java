@@ -14,6 +14,7 @@ public class World {
     // Hard-coded world size
     public static final int DEFAULT_WIDTH = 20;
     public static final int DEFAULT_HEIGHT = 20;
+    public static final int MAX_VISIBILITY = 10;
 
     public World() {
         this(DEFAULT_WIDTH, DEFAULT_HEIGHT);
@@ -26,7 +27,7 @@ public class World {
         this.robots = new ConcurrentHashMap<>();
 
         // Add a hard-coded obstacle
-        addObstacle(new Obstacle(5, 5, 1));
+        addObstacle(new Obstacle(0, 5, 1));
     }
 
     public int getWidth() {
@@ -101,13 +102,13 @@ public class World {
 
     public List<String> look(Robot robot) {
         List<String> visibleObjects = new ArrayList<>();
+        int robotX = robot.getPosition().getX();
+        int robotY = robot.getPosition().getY();
 
-        // Add visible obstacles
         for (Obstacle obstacle : obstacles) {
             visibleObjects.add("Obstacle at position (" + obstacle.getX() + "," + obstacle.getY() + ")");
         }
 
-        // Add visible robots (excluding the current robot)
         for (Robot otherRobot : robots.values()) {
             if (!otherRobot.getName().equals(robot.getName())) {
                 visibleObjects.add("Robot " + otherRobot.getName() + " at position (" +
