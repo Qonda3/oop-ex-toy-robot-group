@@ -119,6 +119,11 @@ public class World {
             int checkX = robotX + (dx * distance);
             int checkY = robotY + (dy * distance);
 
+            if (checkX < -width / 2 || checkX > width / 2 || checkY < -height / 2 || checkY > height / 2) {
+                visibleObjects.add("Edge of the world " + distance + " steps " + direction);
+                break;
+            }
+
             for (Obstacle obstacle : obstacles) {
                 if (Math.abs(checkX - obstacle.getX()) < obstacle.getSize() &&
                         Math.abs(checkY - obstacle.getY()) < obstacle.getSize()) {
