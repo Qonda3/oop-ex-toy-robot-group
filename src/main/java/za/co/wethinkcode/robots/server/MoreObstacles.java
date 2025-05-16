@@ -5,7 +5,7 @@ import java.util.List;
 
 public class MoreObstacles {
     public static void main(String[] args) {
-        list<Obstacles> obstacleList = new ArrayList<>();
+        List<Obstacles> obstacleList = new ArrayList<>();
 
 
         obstacleList.add(new Obstacles(5,10, 3));
