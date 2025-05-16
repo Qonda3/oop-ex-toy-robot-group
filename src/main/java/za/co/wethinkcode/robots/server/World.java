@@ -14,6 +14,7 @@ public class World {
     // Hard-coded world size
     public static final int DEFAULT_WIDTH = 20;
     public static final int DEFAULT_HEIGHT = 20;
+    public static final int MAX_VISIBILITY = 10;
 
     public World() {
         this(DEFAULT_WIDTH, DEFAULT_HEIGHT);
@@ -26,7 +27,7 @@ public class World {
         this.robots = new ConcurrentHashMap<>();
 
         // Add a hard-coded obstacle
-        addObstacle(new Obstacle(5, 5, 1));
+        addObstacle(new Obstacle(0, 5, 1));
     }
 
     public int getWidth() {
@@ -70,7 +71,7 @@ public class World {
 
     public boolean isValidPosition(int x, int y) {
         // Check if position is within world boundaries
-        if (x < -width/2 || x > width/2 || y < -height/2 || y > height/2) {
+        if (x < -width / 2 || x > width / 2 || y < -height / 2 || y > height / 2) {
             return false;
         }
 
@@ -101,20 +102,56 @@ public class World {
 
     public List<String> look(Robot robot) {
         List<String> visibleObjects = new ArrayList<>();
+        int robotX = robot.getPosition().getX();
+        int robotY = robot.getPosition().getY();
 
-        // Add visible obstacles
-        for (Obstacle obstacle : obstacles) {
-            visibleObjects.add("Obstacle at position (" + obstacle.getX() + "," + obstacle.getY() + ")");
-        }
-
-        // Add visible robots (excluding the current robot)
-        for (Robot otherRobot : robots.values()) {
-            if (!otherRobot.getName().equals(robot.getName())) {
-                visibleObjects.add("Robot " + otherRobot.getName() + " at position (" +
-                        otherRobot.getPosition().getX() + "," + otherRobot.getPosition().getY() + ")");
-            }
-        }
+        checkDirection(visibleObjects, robotX, robotY, 0, 1, "NORTH", robot);
+        checkDirection(visibleObjects, robotX, robotY, 0, -1, "SOUTH", robot);
+        checkDirection(visibleObjects, robotX, robotY, 1, 0, "EAST", robot);
+        checkDirection(visibleObjects, robotX, robotY, -1, 0, "WEST", robot);
 
         return visibleObjects;
     }
+
+    private void checkDirection(List<String> visibleObjects, int robotX, int robotY,
+                                int dx, int dy, String direction, Robot currentRobot) {
+        for (int distance = 1; distance <= MAX_VISIBILITY; distance++) {
+            int checkX = robotX + (dx * distance);
+            int checkY = robotY + (dy * distance);
+
+            if (checkX < -width / 2 || checkX > width / 2 || checkY < -height / 2 || checkY > height / 2) {
+                visibleObjects.add("Edge of the world " + distance + " steps " + direction);
+                break;
+            }
+
+            boolean blocked = false;
+
+            for (Obstacle obstacle : obstacles) {
+                if (Math.abs(checkX - obstacle.getX()) < obstacle.getSize() &&
+                        Math.abs(checkY - obstacle.getY()) < obstacle.getSize()) {
+                    visibleObjects.add("Obstacle at position (" + obstacle.getX() + "," +
+                            obstacle.getY() + ") " + distance + " steps " + direction);
+                    blocked = true;
+                    break;
+                }
+            }
+
+            if (blocked) break;
+
+            for (Robot otherRobot : robots.values()) {
+                if (otherRobot.getName().equals(currentRobot.getName())) continue;
+
+                if (otherRobot.getPosition().getX() == checkX &&
+                        otherRobot.getPosition().getY() == checkY) {
+                    visibleObjects.add("Robot " + otherRobot.getName() + " at position (" +
+                            checkX + "," + checkY + ") " + distance + " steps " + direction);
+                    blocked = true;
+                    break;
+                }
+            }
+
+            if (blocked) break;
+        }
+    }
 }
+
