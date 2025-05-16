@@ -4,69 +4,84 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class Robot {
+    // Define the world boundaries
     private final Position TOP_LEFT = new Position(-100, 200);
     private final Position BOTTOM_RIGHT = new Position(100, -200);
+
     private String status;
     private final String name;
-    //public static boolean blocked;
     private Position position;
     private Direction currentDirection = Direction.NORTH;
     private ArrayList<String> history = new ArrayList<String>();
 
+    // Constructor for Robot
     public Robot(String name) {
         this.name = name;
-        //currentDirection = Direction.NORTH;
         status = "Ready";
-        //blocked = true;
         position = new Position(0,0);
-
-
     }
 
+    // Returns the robot's name
     public String getName(){
         return this.name;
     }
 
+    // Prints the current status to the console
     public void getStatus(){
         System.out.println(status);
     }
+
+    // Sets a new status
     public void setStatus(String newStatus){
         this.status = newStatus;
     }
 
+    // Gets the robot's current position
     public Position getPosition(){
         return this.position;
     }
+
+    // Updates the robot's position if within the world boundaries
     public boolean updatePosition(int steps){
         int newX = this.position.getX();
         int newY = this.position.getY();
 
-
+        // Move based on current direction
         if (Direction.NORTH.equals(this.currentDirection)) {
-            newY = newY + steps;
+            newY += steps;
         } else if (Direction.SOUTH.equals(this.currentDirection)) {
-            newY = newY - steps;
+            newY -= steps;
         } else if (Direction.WEST.equals(this.currentDirection)) {
-            newX = newX - steps;
+            newX -= steps;
         } else if (Direction.EAST.equals(this.currentDirection)) {
-            newX = newX + steps;
+            newX += steps;
         }
 
+        // Only update if the new position is valid
         Position newPosition = new Position(newX, newY);
-        if (newPosition.isIn(TOP_LEFT,BOTTOM_RIGHT)){
+        if (newPosition.isIn(TOP_LEFT, BOTTOM_RIGHT)) {
             this.position = newPosition;
             return true;
         }
         return false;
-
     }
 
+    // Returns the current direction
     public Direction getCurrentDirection(){
         return this.currentDirection;
     }
-    public void setDirection(Direction newDirection) { this.currentDirection = newDirection;}
 
-    public ArrayList<String> getHistory(){ return history;}
+    // Updates the direction
+    public void setDirection(Direction newDirection) {
+        this.currentDirection = newDirection;
+    }
+
+    // Returns the history of movement commands
+    public ArrayList<String> getHistory(){
+        return history;
+    }
+
+    // Adds a movement command to history
     public void updateHistory(String command){
         String[] commandArray = {"forward", "left", "right", "back"};
         if (Arrays.toString(commandArray).contains((command.split(" ")[0]))) {
@@ -74,6 +89,7 @@ public class Robot {
         }
     }
 
+    // String representation of the robot
     @Override
     public String toString() {
         return "Robot{" +
@@ -82,4 +98,11 @@ public class Robot {
                 ", direction=" + this.currentDirection +
                 '}';
     }
+
+    // Checks if the robot is in an active state
+    public boolean isActive() {
+        return this.status.equalsIgnoreCase("Ready") || this.status.equalsIgnoreCase("Active");
+    }
 }
+
+
