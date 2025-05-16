@@ -71,7 +71,7 @@ public class World {
 
     public boolean isValidPosition(int x, int y) {
         // Check if position is within world boundaries
-        if (x < -width/2 || x > width/2 || y < -height/2 || y > height/2) {
+        if (x < -width / 2 || x > width / 2 || y < -height / 2 || y > height / 2) {
             return false;
         }
 
@@ -153,4 +153,5 @@ public class World {
             if (blocked) break;
         }
     }
+}
 
