@@ -14,12 +14,27 @@ public class Robot {
     private Direction currentDirection = Direction.NORTH;
     private ArrayList<String> history = new ArrayList<String>();
 
+    private int shots = 3;
+
     // Constructor for Robot
     public Robot(String name) {
         this.name = name;
         status = "Ready";
         position = new Position(0,0);
     }
+
+    public int getShots() {
+        return this.shots;
+    }
+
+    public boolean fire() {
+        if (this.shots > 0){
+            this.shots--;
+            return true;
+        }
+        return false;
+    }
+
 
     // Returns the robot's name
     public String getName(){

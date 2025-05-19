@@ -5,7 +5,7 @@ import java.util.List;
 /**
  * Implements the look command for robots in the simulation.
  * This command allows a robot to see what objects are visible in its line of sight.
- * The LookCommand queries the world for objects visible to the robot and formats them into a human-readable response.
+ * The robot can only see in the four cardinal directions (NORTH, SOUTH, EAST, WEST).
  */
 public class LookCommand implements Command {
     /**

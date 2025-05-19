@@ -12,6 +12,8 @@ public class CommandParser {
                 return new LookCommand();
             case "state":
                 return new StateCommand();
+            case "fire":
+                return new FireCommand();
             case "launch":
                 if (parts.length > 1) {
                     return new LaunchCommand(parts[1]);

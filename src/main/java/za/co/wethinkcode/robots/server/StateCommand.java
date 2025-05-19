@@ -27,7 +27,7 @@ public class StateCommand implements Command {
                 "\n  Shield: 5" +  // Default value
 
                 // This represents how many shots the robot has remaining
-                "\n  Shots: 10" +  // Default value
+                "\n  Shots: " + robot.getShots() + "/" +  // Default value
 
                 // Status - currently using a default value of NORMAL
                 "\n  Status: NORMAL";  // Default value
