@@ -36,7 +36,8 @@ public class WorldTest {
         // Test that getWidth() returns the correct width
         assertEquals(20, defaultWorld.getWidth(), "getWidth() should return 20 for default world");
         assertEquals(30, customWorld.getWidth(), "getWidth() should return 30 for custom world");
-    }
+    } 
+   
 
     @Test
     public void testGetHeight() {
