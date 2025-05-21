@@ -26,7 +26,7 @@ public class World {
         this.obstacles = new ArrayList<>();
         this.robots = new ConcurrentHashMap<>();
 
-        // Add a hard-coded obstacle
+        // Add a hard-coded obstacle    
         addObstacle(new Obstacle(0, 5, 1));
     }
 
