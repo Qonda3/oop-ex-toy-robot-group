@@ -1,11 +1,10 @@
 
 package za.co.wethinkcode.robots.server;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.Random;
-import org.json.JSONObject;
+import org.json.*;
 
 import netscape.javascript.JSObject;
 
@@ -150,7 +149,7 @@ public class Robot {
     public boolean isRepairing() {
         return repairing;
     }
-    public void setRepairing(boolan repairing){
+    public void setRepairing(boolean repairing){
         this.repairing = repairing;
     }
 
@@ -188,6 +187,13 @@ public class Robot {
         state.put("direction", this.getCurrentDirection());
         state.put("status", this.status);
         return state;
+    }
+    public static void main(String[] args){
+    
+    
+    Direction direction = new Direction();
+    System.out.println(direction.getCurrentDirection());
+    
     }
 
 
