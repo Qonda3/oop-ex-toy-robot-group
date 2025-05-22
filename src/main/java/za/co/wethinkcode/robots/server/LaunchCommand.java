@@ -31,8 +31,7 @@ public class LaunchCommand implements Command {
             // The world.addRobot method handles checking for name uniqueness
             if (world.addRobot(newRobot)) {
                 // Robot was successfully added to the world
-                return "Robot " + name + " launched successfully at position (0,0)" +
-                        "\nShots: " + newRobot.getShots();
+                return "Robot " + name + " launched successfully at position (0,0)";
             } else {
                 // Robot could not be added - either name already exists
                 // or the position (0,0) is invalid (occupied by obstacle or another robot)

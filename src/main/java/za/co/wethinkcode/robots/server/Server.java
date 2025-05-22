@@ -19,6 +19,8 @@ public class Server {
         System.out.println("Welcome to Robot World");
         System.out.println("World size: " + world.getWidth() + "x" + world.getHeight());
         System.out.println("Obstacles: " + world.getObstacles().size());
+        System.out.println("Available commands:");
+        System.out.println("robots - List all robots in the world\ndump - Show all world information");
 
         //Start a separate thread for handling server console commands
         Thread consoleThread = new Thread(() -> {
