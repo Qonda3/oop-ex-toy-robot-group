@@ -148,6 +148,27 @@ class CommandTest {
         assertTrue(robot.isReloading());
     }
 
+    @Test
+    @DisplayName("Story: The Parser - Command parsing from JSON")
+    void testCommandParsing() {
+        // Given: Various JSON requests
+        Request launchRequest = new Request("TestBot", "launch", Arrays.asList("TANK"));
+        Request forwardRequest = new Request("TestBot", "forward", Arrays.asList(5));
+        Request turnRequest = new Request("TestBot", "turn", Arrays.asList("left"));
+
+        // When: We parse the commands
+        Command launchCmd = CommandParser.parse(launchRequest);
+        Command forwardCmd = CommandParser.parse(forwardRequest);
+        Command turnCmd = CommandParser.parse(turnRequest);
+
+        // Then: Correct command types should be returned
+        assertTrue(launchCmd instanceof LaunchCommand, "Should be LaunchCommand");
+        assertTrue(forwardCmd instanceof ForwardCommand, "Should be ForwardCommand");
+        assertTrue(turnCmd instanceof TurnCommand, "Should be TurnCommand");
+    }
+}
+
+
 
 
 
