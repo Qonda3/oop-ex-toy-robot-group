@@ -1,28 +1,61 @@
 package za.co.wethinkcode.robots.server;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Represents a command to move the robot forward in the direction
  * it is currently facing, by a specified number of steps.
  */
-public class ForwardCommand {
+public class ForwardCommand implements Command {
+    private final int steps;
 
-    /**
-     * Executes the forward movement command on the given robot.
-     * Attempts to move the robot forward by the number of steps specified
-     * in the argument. Updates the robot's status message based on the outcome.
-     *
-     * @param target   the robot to apply the command to
-     * @param argument the number of steps to move forward (as a string)
-     * @return true indicating the command was successfully executed
-     * @throws NumberFormatException if the argument is not a valid integer
-     */
-    public static boolean execute(Robot target, String argument) {
-        int steps = Integer.parseInt(argument);
-        if (target.updatePosition(steps)) {
-            target.setStatus("Moved forward by " + steps + " steps.");
-        } else {
-            target.setStatus("Sorry, I cannot go outside my safe zone.");
+    public ForwardCommand(int steps) {
+        this.steps = steps;
+    }
+
+    @Override
+    public String execute(World world, Robot robot) {
+        try {
+            Map<String, Object> data = new HashMap<>();
+
+            // Update robot timers first
+            world.updateRobotTimers();
+
+            // Check if robot is destroyed
+            if (robot.isDestroyed()) {
+                data.put("message", "Robot is destroyed and cannot move");
+                return new za.co.wethinkcode.robots.protocol.Response("ERROR", data, null).toJson();
+            }
+
+            // Check if robot is reloading or repairing
+            if (robot.isReloading()) {
+                data.put("message", "Cannot move while reloading");
+                return new za.co.wethinkcode.robots.protocol.Response("ERROR", data, null).toJson();
+            }
+
+            if (robot.isRepairing()) {
+                data.put("message", "Cannot move while repairing");
+                return new za.co.wethinkcode.robots.protocol.Response("ERROR", data, null).toJson();
+            }
+
+            // Try to update the robot's position
+            boolean moved = robot.updatePosition(steps, world);
+
+            if (moved) {
+                if (robot.isDestroyed()) {
+                    data.put("message", "Robot fell into bottomless pit and was destroyed!");
+                } else {
+                    data.put("message", "Done");
+                }
+                robot.updateHistory("forward " + steps);
+            } else {
+                data.put("message", "Obstructed");
+            }
+
+            return new za.co.wethinkcode.robots.protocol.Response("OK", data, null).toJson();
+        } catch (Exception e) {
+            return "Error creating response: " + e.getMessage();
         }
-        return true;
     }
 }
