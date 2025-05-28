@@ -71,5 +71,24 @@ class RobotTest {
         assertFalse(scout.isDestroyed());
     }
 
+    @Test
+    @DisplayName("Story: The Final Stand - Robot destruction")
+    void testRobotDestruction() {
+        // Given: A damaged sniper with only 1 shield point
+        Robot sniper = new Robot("LastStand", RobotType.SNIPER, 0, 0);
+        // Damage it until 1 shield remains
+        sniper.takeDamage(); // 3 -> 2
+        sniper.takeDamage(); // 2 -> 1
+        assertEquals(1, sniper.getShieldStrength());
+
+        // When: The robot takes final damage
+        boolean survived = sniper.takeDamage();
+
+        // Then: Robot should be destroyed
+        assertFalse(survived);
+        assertEquals(0, sniper.getShieldStrength());
+        assertTrue(sniper.isDestroyed());
+    }
+
 
 
