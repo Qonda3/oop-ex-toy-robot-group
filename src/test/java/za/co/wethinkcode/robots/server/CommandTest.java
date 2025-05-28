@@ -54,3 +54,19 @@ class CommandTest {
         assertTrue(result.contains("\"result\":\"ERROR\""));
         assertTrue(result.contains("Invalid robot type"));
     }
+
+    @Test
+    @DisplayName("Story: The March - Forward movement command")
+    void testForwardCommand() {
+        // Given: A forward command for 3 steps
+        ForwardCommand command = new ForwardCommand(3);
+
+        // When: We execute the command
+        String result = command.execute(world, robot);
+
+        // Then: Robot should move forward
+        assertTrue(result.contains("\"result\":\"OK\""));
+        assertTrue(result.contains("Done"));
+        assertEquals(3, robot.getPosition().getY()); // Moved north
+    }
+
