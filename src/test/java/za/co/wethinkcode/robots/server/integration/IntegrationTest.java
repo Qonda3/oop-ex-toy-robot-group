@@ -76,3 +76,24 @@ class IntegrationTest {
         assertTrue(reloadResult.contains("\"result\":\"OK\""));
         assertTrue(sniper.isReloading());
     }
+
+    @Test
+    @DisplayName("Epic: The Duel of Titans - Robot vs Robot combat")
+    void testRobotVsRobotCombat() throws Exception {
+        // Given: Two robots positioned for combat
+        Robot sniper = new Robot("Attacker", RobotType.SNIPER, 0, 0);
+        Robot tank = new Robot("Defender", RobotType.TANK, 0, 3); // 3 steps north
+
+        world.addRobot(sniper);
+        world.addRobot(tank);
+
+        int initialTankShield = tank.getShieldStrength();
+
+        // When: Sniper fires at tank (DON'T call fire() first - let fireShot handle it)
+        String result = world.fireShot(sniper);
+
+        // Then: Fire shot should hit the tank (they're aligned and within range)
+        assertTrue(result.contains("Hit robot Defender"));
+        assertEquals(initialTankShield - 1, tank.getShieldStrength());
+        assertEquals(0, sniper.getShots()); // Sniper used its only shot
+    }
