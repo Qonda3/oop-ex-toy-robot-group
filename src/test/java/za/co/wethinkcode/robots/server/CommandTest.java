@@ -101,4 +101,20 @@ class CommandTest {
         assertEquals(Direction.EAST, robot.getCurrentDirection());
     }
 
+    @Test
+    @DisplayName("Story: The Arsenal - Fire command")
+    void testFireCommand() {
+        // Given: A fire command and a robot with ammo
+        FireCommand command = new FireCommand();
+        int initialShots = robot.getShots();
+
+        // When: We execute the fire command
+        String result = command.execute(world, robot);
+
+        // Then: Robot should fire successfully
+        assertTrue(result.contains("\"result\":\"OK\""));
+        assertEquals(initialShots - 1, robot.getShots());
+    }
+
+
 
