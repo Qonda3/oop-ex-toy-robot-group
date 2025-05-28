@@ -148,7 +148,7 @@ public class Client {
 
     public static void main(String[] args) throws ClassNotFoundException, IOException {
         try {
-            Socket socket = new Socket("localhost", PORT);
+            Socket socket = new Socket("", PORT);
             Client client = new Client(socket);
             client.connect();
         } catch (IOException e) {
