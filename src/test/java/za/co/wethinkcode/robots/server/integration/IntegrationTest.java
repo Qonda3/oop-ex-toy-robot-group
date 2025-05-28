@@ -22,4 +22,22 @@ class IntegrationTest {
     void setUp() {
         world = new World(20, 20);
     }
-}
+
+    @Test
+    @DisplayName("Epic: The Three Warriors Unite - Complete robot lifecycle")
+    void testCompleteRobotLifecycle() throws Exception {
+        // Chapter 1: The Arrival
+        // Given: Three different robot types are launched
+        LaunchCommand sniperLaunch = new LaunchCommand("Hawkeye", "SNIPER");
+        LaunchCommand tankLaunch = new LaunchCommand("Bulldozer", "TANK");
+        LaunchCommand scoutLaunch = new LaunchCommand("Explorer", "SCOUT");
+
+        String sniperResult = sniperLaunch.execute(world, null);
+        String tankResult = tankLaunch.execute(world, null);
+        String scoutResult = scoutLaunch.execute(world, null);
+
+        // Then: All robots should be successfully launched
+        assertTrue(sniperResult.contains("\"result\":\"OK\""));
+        assertTrue(tankResult.contains("\"result\":\"OK\""));
+        assertTrue(scoutResult.contains("\"result\":\"OK\""));
+        assertEquals(3, world.getRobotNames().size());
