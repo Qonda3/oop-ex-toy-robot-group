@@ -94,5 +94,19 @@ class ConfigTest {
         assertTrue(isValid);
     }
 
+    @Test
+    @DisplayName("Story: The Export - Configuration serialization")
+    void testConfigSerialization() {
+        // Given: A configuration instance
+        Config config = Config.getInstance();
 
+        // When: We serialize the configuration
+        String jsonString = config.toJsonString();
 
+        // Then: JSON should be valid and contain expected fields
+        assertNotNull(jsonString);
+        assertTrue(jsonString.contains("world"));
+        assertTrue(jsonString.contains("robot"));
+        assertTrue(jsonString.contains("obstacles"));
+    }
+}
