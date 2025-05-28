@@ -14,13 +14,13 @@ public class StateCommand implements Command {
     @Override
     public String execute(World world, Robot robot) {
         try {
-            // Update robot timers first
+
             world.updateRobotTimers();
 
             // Create an empty data map since state command only returns state
             Map<String, Object> data = new HashMap<>();
 
-            // Add destruction status if robot is destroyed
+
             if (robot.isDestroyed()) {
                 data.put("message", "Robot is destroyed");
             }

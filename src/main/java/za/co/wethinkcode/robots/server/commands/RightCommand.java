@@ -17,16 +17,16 @@ public class RightCommand implements Command {
         try {
             Map<String, Object> data = new HashMap<>();
 
-            // Update robot timers first
+
             world.updateRobotTimers();
 
-            // Check if robot is destroyed
+
             if (robot.isDestroyed()) {
                 data.put("message", "Robot is destroyed and cannot turn");
                 return new za.co.wethinkcode.robots.protocol.Response("ERROR", data, null).toJson();
             }
 
-            // Check if robot is reloading or repairing
+
             if (robot.isReloading()) {
                 data.put("message", "Cannot turn while reloading");
                 return new za.co.wethinkcode.robots.protocol.Response("ERROR", data, null).toJson();

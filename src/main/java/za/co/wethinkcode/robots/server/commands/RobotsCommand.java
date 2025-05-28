@@ -17,7 +17,7 @@ public class RobotsCommand implements Command {
         // Start building the output
         StringBuilder result = new StringBuilder("Robots in the world:\n");
 
-        // Check if there are any robots
+
         if (robotNames.isEmpty()) {
             result.append("  None");
         } else {

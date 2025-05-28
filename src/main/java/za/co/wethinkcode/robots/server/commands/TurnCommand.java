@@ -34,7 +34,7 @@ public class TurnCommand implements Command {
         // Update robot timers first
         world.updateRobotTimers();
 
-        // Check if robot is destroyed
+
         if (robot.isDestroyed()) {
             Map<String, Object> data = new HashMap<>();
             data.put("message", "Robot is destroyed and cannot turn");
@@ -45,7 +45,6 @@ public class TurnCommand implements Command {
             }
         }
 
-        // Check if robot is reloading or repairing
         if (robot.isReloading()) {
             Map<String, Object> data = new HashMap<>();
             data.put("message", "Cannot turn while reloading");
