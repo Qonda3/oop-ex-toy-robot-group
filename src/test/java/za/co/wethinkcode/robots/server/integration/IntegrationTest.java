@@ -133,3 +133,26 @@ class IntegrationTest {
         assertTrue(result.contains("bottomless pit") || victim.isDestroyed());
         assertTrue(victim.isDestroyed());
     }
+
+    @Test
+    @DisplayName("Epic: The Command Protocol - Full client-server simulation")
+    void testCommandProtocol() throws Exception {
+        // Given: A JSON request to launch a tank
+        String jsonRequest = "{\"robot\":\"Fortress\",\"command\":\"launch\",\"arguments\":[\"TANK\"]}";
+        Request request = Request.fromJson(jsonRequest);
+
+        // When: We parse and execute the command
+        Command command = CommandParser.parse(request);
+        String result = command.execute(world, null);
+
+        // Then: Tank should be launched and response should be valid JSON
+        assertNotNull(command);
+        assertTrue(command instanceof LaunchCommand, "Should be LaunchCommand");
+        assertTrue(result.contains("\"result\":\"OK\""));
+
+        // And we should be able to parse the response
+        Response response = Response.fromJson(result);
+        assertEquals("OK", response.getResult());
+        assertNotNull(world.getRobot("Fortress"));
+        assertEquals(RobotType.TANK, world.getRobot("Fortress").getRobotType());
+    }
