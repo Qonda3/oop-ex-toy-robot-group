@@ -44,7 +44,6 @@ public class LaunchCommand implements Command {
                 return za.co.wethinkcode.robots.protocol.Response.createErrorResponse("Invalid robot type").toJson();
             }
 
-            // Find a random valid position for the robot
             Position validPosition = findRandomValidPosition(world);
             if (validPosition == null) {
                 Map<String, Object> data = new HashMap<>();
