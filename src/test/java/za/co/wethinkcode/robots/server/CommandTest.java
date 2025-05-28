@@ -25,3 +25,19 @@ class CommandTest {
         world.addRobot(robot);
     }
 
+    @Test
+    @DisplayName("Story: The Launch Sequence - Creating robots via command")
+    void testLaunchCommand() {
+        // Given: A launch command for a sniper
+        LaunchCommand command = new LaunchCommand("Sniper1", "SNIPER");
+
+        // When: We execute the launch command
+        String result = command.execute(world, null);
+
+        // Then: A sniper should be created successfully
+        assertTrue(result.contains("\"result\":\"OK\""));
+        assertTrue(result.contains("Ready"));
+        assertNotNull(world.getRobot("Sniper1"));
+        assertEquals(RobotType.SNIPER, world.getRobot("Sniper1").getRobotType());
+    }
+
