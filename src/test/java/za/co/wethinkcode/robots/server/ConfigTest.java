@@ -25,3 +25,18 @@ class ConfigTest {
         assertSame(config1, config2);
         assertNotNull(config1);
     }
+
+    @Test
+    @DisplayName("Story: The World Dimensions - Reading world size")
+    void testWorldConfiguration() {
+        // Given: A configuration instance
+        Config config = Config.getInstance();
+
+        // When: We read world dimensions
+        int width = config.getWorldWidth();
+        int height = config.getWorldHeight();
+
+        // Then: Dimensions should be positive
+        assertTrue(width > 0);
+        assertTrue(height > 0);
+    }
