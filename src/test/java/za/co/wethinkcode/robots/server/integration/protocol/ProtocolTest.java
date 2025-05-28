@@ -59,4 +59,20 @@ class ProtocolTest {
         assertEquals("left", request.getArgumentAsString(0));
     }
 
+    @Test
+    @DisplayName("Story: The Reply - Response creation")
+    void testResponseCreation() {
+        // Given: Response data
+        Map<String, Object> data = new HashMap<>();
+        data.put("message", "Ready");
+        data.put("position", new int[]{0, 0});
+
+        // When: We create a response
+        Response response = new Response("OK", data);
+
+        // Then: Response should have correct properties
+        assertEquals("OK", response.getResult());
+        assertEquals("Ready", response.getData().get("message"));
+    }
+
 
