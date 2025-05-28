@@ -1,4 +1,6 @@
 package za.co.wethinkcode.robots.server;
+import za.co.wethinkcode.flow.Recorder;
+
 
 import za.co.wethinkcode.robots.server.commands.Command;
 import za.co.wethinkcode.robots.server.commands.CommandParser;
@@ -106,4 +108,10 @@ public class Server {
             }
         }
     }
+    // The following initialisation is REQUIRED for `flow` monitoring.
+    // DO NOT REMOVE OR MODIFY THIS CODE.
+    static {
+        new Recorder().logRun();
+    }
+
 }

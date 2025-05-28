@@ -224,6 +224,8 @@
                         <exclude>**/integration/**</exclude>
                     </excludes>
                     <systemPropertyVariables>
+                        <!-- Disable JUnit Jupiter extension auto-detection -->
+                        <junit.jupiter.extensions.autodetection.enabled>false</junit.jupiter.extensions.autodetection.enabled>
                         <junit.jupiter.execution.parallel.enabled>true</junit.jupiter.execution.parallel.enabled>
                         <junit.jupiter.execution.parallel.mode.default>concurrent</junit.jupiter.execution.parallel.mode.default>
                     </systemPropertyVariables>
@@ -240,6 +242,10 @@
                         <include>**/integration/*Test.java</include>
                         <include>**/*IT.java</include>
                     </includes>
+                    <systemPropertyVariables>
+                        <!-- Disable JUnit Jupiter extension auto-detection for integration tests too -->
+                        <junit.jupiter.extensions.autodetection.enabled>false</junit.jupiter.extensions.autodetection.enabled>
+                    </systemPropertyVariables>
                 </configuration>
                 <executions>
                     <execution>
