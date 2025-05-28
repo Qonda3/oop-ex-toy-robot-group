@@ -1,5 +1,7 @@
 package za.co.wethinkcode.robots.server.basic;
-
+/**
+ * Represents a 2D coordinate position with x and y values.
+ */
 public class Position {
     private final int x;
     private final int y;
