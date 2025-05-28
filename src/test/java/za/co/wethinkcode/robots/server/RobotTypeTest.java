@@ -121,5 +121,19 @@ class RobotTest {
         assertEquals(0, sniper.getShots());
     }
 
+    @Test
+    @DisplayName("Story: The Journey - Robot movement")
+    void testRobotMovement() {
+        // Given: A scout at origin facing north
+        Robot scout = new Robot("Wanderer", RobotType.SCOUT, 0, 0);
+        assertEquals(Direction.NORTH, scout.getCurrentDirection());
 
+        // When: The robot moves forward 3 steps
+        boolean moved = scout.updatePosition(3, world);
+
+        // Then: Robot should be at new position
+        assertTrue(moved);
+        assertEquals(0, scout.getPosition().getX());
+        assertEquals(3, scout.getPosition().getY());
+    }
 
