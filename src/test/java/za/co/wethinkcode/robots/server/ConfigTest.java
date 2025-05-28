@@ -81,3 +81,18 @@ class ConfigTest {
         }
     }
 
+    @Test
+    @DisplayName("Story: The Validation - Configuration validation")
+    void testConfigValidation() {
+        // Given: A configuration instance
+        Config config = Config.getInstance();
+
+        // When: We validate the configuration
+        boolean isValid = config.isValid();
+
+        // Then: Configuration should be valid
+        assertTrue(isValid);
+    }
+
+
+
