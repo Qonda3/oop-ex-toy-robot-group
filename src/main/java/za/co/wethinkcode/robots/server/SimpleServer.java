@@ -15,6 +15,10 @@ import java.net.*;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Handles individual client connections to the robot server.
+ * Each client gets their own server instance running in a separate thread.
+ */
 public class SimpleServer implements Runnable {
 
     public static final int PORT = 5000;
