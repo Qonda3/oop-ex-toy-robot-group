@@ -1,4 +1,27 @@
 package za.co.wethinkcode.robots.server;
 
-public class ConfigTest {
-}
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.DisplayName;
+import static org.junit.jupiter.api.Assertions.*;
+import java.util.List;
+
+/**
+ * TDD Story Chapter 5: "The Configuration Scrolls"
+ *
+ * To make our world configurable, we needed a configuration system.
+ * These tests drove the implementation of the Config class.
+ */
+class ConfigTest {
+
+    @Test
+    @DisplayName("Story: The Singleton - Configuration instance")
+    void testConfigSingleton() {
+        // Given: We need a single configuration instance
+        // When: We get the config instance multiple times
+        Config config1 = Config.getInstance();
+        Config config2 = Config.getInstance();
+
+        // Then: Both should be the same instance
+        assertSame(config1, config2);
+        assertNotNull(config1);
+    }
