@@ -132,6 +132,24 @@ class CommandTest {
         assertTrue(robot.isRepairing());
     }
 
+    @Test
+    @DisplayName("Story: The Reload - Ammunition replenishment")
+    void testReloadCommand() {
+        // Given: A robot with reduced ammo and reload command
+        robot.fire(); // Use some ammo
+        ReloadCommand command = new ReloadCommand();
+
+        // When: We execute the reload command
+        String result = command.execute(world, robot);
+
+        // Then: Robot should start reloading
+        assertTrue(result.contains("\"result\":\"OK\""));
+        assertTrue(result.contains("Reloading"));
+        assertTrue(robot.isReloading());
+    }
+
+
+
 
 
 
