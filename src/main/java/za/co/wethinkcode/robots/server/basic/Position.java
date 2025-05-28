@@ -6,7 +6,9 @@ public class Position {
     private final int x;
     private final int y;
 
-
+    /**
+     * Creates a new position at the given coordinates.
+     */
     public Position(int x, int y) {
         this.x = x;
         this.y = y;
