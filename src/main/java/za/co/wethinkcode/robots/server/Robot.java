@@ -2,7 +2,7 @@ package za.co.wethinkcode.robots.server;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.LinkedHashMap
+import java.util.LinkedHashMap;
 import java.util.Random;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
