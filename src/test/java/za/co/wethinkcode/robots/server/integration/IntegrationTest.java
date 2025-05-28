@@ -41,3 +41,17 @@ class IntegrationTest {
         assertTrue(tankResult.contains("\"result\":\"OK\""));
         assertTrue(scoutResult.contains("\"result\":\"OK\""));
         assertEquals(3, world.getRobotNames().size());
+
+        // Chapter 2: The Reconnaissance
+        Robot scout = world.getRobot("Explorer");
+        LookCommand lookCommand = new LookCommand();
+        String lookResult = lookCommand.execute(world, scout);
+
+        // Then: Scout should see other robots with its superior vision
+        assertTrue(lookResult.contains("\"result\":\"OK\""));
+
+        // Chapter 3: The Positioning
+        Robot sniper = world.getRobot("Hawkeye");
+        int initialY = sniper.getPosition().getY();
+        ForwardCommand moveCommand = new ForwardCommand(2);
+        String moveResult = moveCommand.execute(world, sniper);
