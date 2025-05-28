@@ -137,3 +137,19 @@ class RobotTest {
         assertEquals(3, scout.getPosition().getY());
     }
 
+    @Test
+    @DisplayName("Story: The Repair Shop - Robot shield repair")
+    void testRobotRepair() {
+        // Given: A damaged tank
+        Robot tank = new Robot("Wounded", RobotType.TANK, 0, 0);
+        tank.takeDamage(); // 8 -> 7
+        tank.takeDamage(); // 7 -> 6
+        assertEquals(6, tank.getShieldStrength());
+
+        // When: The robot repairs its shield
+        tank.repairShield();
+
+        // Then: Shield should be fully restored
+        assertEquals(8, tank.getShieldStrength());
+    }
+}
