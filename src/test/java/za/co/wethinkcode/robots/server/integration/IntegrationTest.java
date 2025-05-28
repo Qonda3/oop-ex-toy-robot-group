@@ -215,3 +215,38 @@ class IntegrationTest {
         tank.repairShield();
         assertEquals(tank.getMaxShieldStrength(), tank.getShieldStrength());
     }
+
+    @Test
+    @DisplayName("Epic: The Arsenal - Weapon management")
+    void testWeaponManagement() throws Exception {
+        // Given: A robot with limited ammunition
+        Robot sniper = new Robot("Marksman", RobotType.SNIPER, 0, 0);
+        world.addRobot(sniper);
+
+        assertEquals(1, sniper.getShots()); // Sniper starts with 1 shot
+
+        // When: Robot fires its weapon
+        FireCommand fireCommand = new FireCommand();
+        String fireResult = fireCommand.execute(world, sniper);
+
+        // Then: Robot should fire successfully and be out of ammo
+        assertTrue(fireResult.contains("\"result\":\"OK\""));
+        assertEquals(0, sniper.getShots());
+
+        // When: Robot tries to fire again without ammo
+        String secondFireResult = fireCommand.execute(world, sniper);
+
+        // Then: Robot should not be able to fire
+        assertTrue(secondFireResult.contains("No shots left") ||
+                secondFireResult.contains("Cannot fire"));
+
+        // When: Robot reloads
+        ReloadCommand reloadCommand = new ReloadCommand();
+        String reloadResult = reloadCommand.execute(world, sniper);
+
+        // Then: Robot should start reloading
+        assertTrue(reloadResult.contains("\"result\":\"OK\""));
+        assertTrue(reloadResult.contains("Reloading"));
+        assertTrue(sniper.isReloading());
+    }
+}
