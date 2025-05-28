@@ -25,7 +25,7 @@ public class BackCommand implements Command {
             // Update robot timers first
             world.updateRobotTimers();
 
-            // Check if robot is destroyed
+
             if (robot.isDestroyed()) {
                 data.put("message", "Robot is destroyed and cannot move");
                 return new za.co.wethinkcode.robots.protocol.Response("ERROR", data, null).toJson();
