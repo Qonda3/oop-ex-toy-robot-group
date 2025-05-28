@@ -1,4 +1,5 @@
 package za.co.wethinkcode.robots.server;
 
-public class Command {
+public interface Command {
+    String execute(World world, Robot robot);
 }

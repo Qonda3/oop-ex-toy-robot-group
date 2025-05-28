@@ -57,6 +57,12 @@
             <artifactId>slf4j-nop</artifactId>
             <version>${version.slf4j}</version>
         </dependency>
+        <!-- Add org.json dependency as an alternative -->
+        <dependency>
+            <groupId>org.json</groupId>
+            <artifactId>json</artifactId>
+            <version>20230227</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -70,3 +76,4 @@
     </build>
 
 </project>
+
