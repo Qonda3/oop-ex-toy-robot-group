@@ -62,3 +62,22 @@ class ConfigTest {
         assertTrue(maxShots > 0);
     }
 
+    @Test
+    @DisplayName("Story: The Obstacle Map - Reading obstacle configuration")
+    void testObstacleConfiguration() {
+        // Given: A configuration instance
+        Config config = Config.getInstance();
+
+        // When: We read obstacle configuration
+        List<Config.ObstacleConfig> obstacles = config.getObstacles();
+
+        // Then: Obstacles should be properly configured
+        assertNotNull(obstacles);
+        // Each obstacle should have valid coordinates
+        for (Config.ObstacleConfig obstacle : obstacles) {
+            assertNotNull(obstacle.type);
+            assertTrue(obstacle.topLeftX < obstacle.bottomRightX);
+            assertTrue(obstacle.topLeftY > obstacle.bottomRightY);
+        }
+    }
+
