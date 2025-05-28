@@ -116,5 +116,22 @@ class CommandTest {
         assertEquals(initialShots - 1, robot.getShots());
     }
 
+    @Test
+    @DisplayName("Story: The Mechanic - Repair command")
+    void testRepairCommand() {
+        // Given: A damaged robot and repair command
+        robot.takeDamage(); // Damage the robot
+        RepairCommand command = new RepairCommand();
+
+        // When: We execute the repair command
+        String result = command.execute(world, robot);
+
+        // Then: Robot should start repairing
+        assertTrue(result.contains("\"result\":\"OK\""));
+        assertTrue(result.contains("Repairing"));
+        assertTrue(robot.isRepairing());
+    }
+
+
 
 
