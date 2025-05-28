@@ -66,5 +66,92 @@ class WorldTest {
         assertEquals(1, world.getRobotNames().size());
     }
 
+    @Test
+    @DisplayName("Story: The Boundary - World edge validation")
+    void testWorldBoundaries() {
+        // Given: A 20x20 world (coordinates from -10 to +10)
+        // When & Then: Valid positions should be accepted
+        assertTrue(world.isValidPosition(0, 0));
+        assertTrue(world.isValidPosition(10, 10));
+        assertTrue(world.isValidPosition(-10, -10));
+
+        // And invalid positions should be rejected
+        assertFalse(world.isValidPosition(11, 0));
+        assertFalse(world.isValidPosition(0, 11));
+        assertFalse(world.isValidPosition(-11, 0));
+        assertFalse(world.isValidPosition(0, -11));
+    }
+
+    @Test
+    @DisplayName("Story: The Obstacle Course - Adding obstacles")
+    void testAddObstacle() {
+        // Given: An empty world
+        assertEquals(0, world.getObstacles().size());
+
+        // When: We add a mountain obstacle
+        Obstacle mountain = new Obstacle(-5, 5, -3, 3, ObstacleType.MOUNTAIN);
+        boolean added = world.addObstacle(mountain);
+
+        // Then: Obstacle should be added successfully
+        assertTrue(added);
+        assertEquals(1, world.getObstacles().size());
+    }
+
+    @Test
+    @DisplayName("Story: The Duel - Robot combat system")
+    void testRobotCombat() {
+        // Given: Two robots facing each other
+        Robot sniper = new Robot("Shooter", RobotType.SNIPER, 0, 0);
+        Robot target = new Robot("Target", RobotType.SCOUT, 0, 3); // 3 steps north
+
+        world.addRobot(sniper);
+        world.addRobot(target);
+
+        // When: Sniper fires at target
+        sniper.fire(); // Reduce ammo
+        String result = world.fireShot(sniper);
+
+        // Then: Target should be hit
+        assertTrue(result.contains("Hit robot Target"));
+        assertEquals(4, target.getShieldStrength()); // Scout starts with 5, now 4
+    }
+
+    @Test
+    @DisplayName("Story: The Scout's Vision - Robot look command")
+    void testRobotLook() {
+        // Given: A scout robot with superior vision
+        Robot scout = new Robot("Lookout", RobotType.SCOUT, 0, 0);
+        world.addRobot(scout);
+
+        // And another robot in the distance
+        Robot distant = new Robot("Distant", RobotType.TANK, 0, 5);
+        world.addRobot(distant);
+
+        // When: Scout looks around
+        List<String> visible = world.look(scout);
+
+        // Then: Scout should see the distant robot
+        assertFalse(visible.isEmpty());
+        assertTrue(visible.stream().anyMatch(s -> s.contains("Robot Distant")));
+    }
+
+    @Test
+    @DisplayName("Story: The Pit of Doom - Bottomless pit mechanics")
+    void testBottomlessPit() {
+        // Given: A world with a bottomless pit
+        Obstacle pit = new Obstacle(5, 5, 7, 3, ObstacleType.BOTTOMLESS_PIT);
+        world.addObstacle(pit);
+
+        // When: We check if a position has a pit
+        boolean hasPit = world.checkBottomlessPit(6, 4);
+
+        // Then: The pit should be detected
+        assertTrue(hasPit);
+        assertFalse(world.checkBottomlessPit(0, 0)); // Safe position
+    }
+}
+
+
+
 
 
