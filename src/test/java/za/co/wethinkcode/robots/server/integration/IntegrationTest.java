@@ -97,3 +97,22 @@ class IntegrationTest {
         assertEquals(initialTankShield - 1, tank.getShieldStrength());
         assertEquals(0, sniper.getShots()); // Sniper used its only shot
     }
+
+    @Test
+    @DisplayName("Epic: The Obstacle Course - Navigation challenge")
+    void testObstacleNavigation() throws Exception {
+        // Given: A robot positioned to encounter the mountain obstacle
+        Robot scout = new Robot("Navigator", RobotType.SCOUT, -6, 4);
+        world.addRobot(scout);
+
+        // When: Scout tries to move east toward the mountain (at -5,5 to -3,3)
+        scout.setDirection(Direction.EAST);
+        ForwardCommand moveCommand = new ForwardCommand(1); // Just 1 step to hit obstacle
+        String result = moveCommand.execute(world, scout);
+
+        // Then: Scout should be obstructed by the mountain
+        assertTrue(result.contains("\"result\":\"OK\""));
+        assertTrue(result.contains("Obstructed"));
+        assertEquals(-6, scout.getPosition().getX()); // Should not have moved
+    }
+
