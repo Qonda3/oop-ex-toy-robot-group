@@ -29,4 +29,14 @@ public class RequestTest {
         assertEquals("look", request.getCommand());
         assertEquals(arguments, request.getArguments());
     }
+
+    @Test
+    void testRequestGetters() {
+        List<Object> arguments = Arrays.asList("5");
+        Request request = new Request("Robot1", "forward", arguments);
+
+        assertEquals("Robot1", request.getRobot());
+        assertEquals("forward", request.getCommand());
+        assertEquals(arguments, request.getArguments());
+    }
 }
