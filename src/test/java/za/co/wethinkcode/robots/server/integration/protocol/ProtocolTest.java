@@ -44,3 +44,19 @@ class ProtocolTest {
     }
 
 
+    @Test
+    @DisplayName("Story: The Reception - Request JSON deserialization")
+    void testRequestDeserialization() throws Exception {
+        // Given: A JSON string
+        String json = "{\"robot\":\"Tank1\",\"command\":\"turn\",\"arguments\":[\"left\"]}";
+
+        // When: We deserialize from JSON
+        Request request = Request.fromJson(json);
+
+        // Then: Request should have correct properties
+        assertEquals("Tank1", request.getRobot());
+        assertEquals("turn", request.getCommand());
+        assertEquals("left", request.getArgumentAsString(0));
+    }
+
+
