@@ -1,0 +1,48 @@
+{
+  "world": {
+    "width": 20,
+    "height": 20
+  },
+  "robot": {
+    "visibility": 10,
+    "reloadTime": 5,
+    "repairTime": 3,
+    "maxShieldStrength": 5,
+    "maxShots": 5
+  },
+  "obstacles": [
+    {
+      "type": "MOUNTAIN",
+      "topLeft": {
+        "x": -5,
+        "y": 5
+      },
+      "bottomRight": {
+        "x": -3,
+        "y": 3
+      }
+    },
+    {
+      "type": "LAKE",
+      "topLeft": {
+        "x": 2,
+        "y": 8
+      },
+      "bottomRight": {
+        "x": 4,
+        "y": 6
+      }
+    },
+    {
+      "type": "BOTTOMLESS_PIT",
+      "topLeft": {
+        "x": 7,
+        "y": 2
+      },
+      "bottomRight": {
+        "x": 9,
+        "y": 0
+      }
+    }
+  ]
+}

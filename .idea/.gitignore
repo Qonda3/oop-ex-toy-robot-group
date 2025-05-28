@@ -1,3 +1,8 @@
 # Default ignored files
 /shelf/
 /workspace.xml
+<<<<<<< HEAD
+# Environment-dependent path to Maven home directory
+/mavenHomeManager.xml
+=======
+>>>>>>> 1825cf090b657fc357285327ba8506428f3394e6

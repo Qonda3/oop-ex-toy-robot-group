@@ -1,6 +1,12 @@
 package za.co.wethinkcode.robots.server;
-
 import za.co.wethinkcode.flow.Recorder;
+
+
+import za.co.wethinkcode.robots.server.commands.Command;
+import za.co.wethinkcode.robots.server.commands.CommandParser;
+import za.co.wethinkcode.robots.server.commands.QuitCommand;
+import za.co.wethinkcode.robots.server.world.World;
+
 import java.net.*;
 import java.io.*;
 import java.util.ArrayList;
@@ -10,7 +16,7 @@ public class Server {
     private static boolean running = true;
     private static final List<Thread> clientThreads = new ArrayList<>();
 
-    public static void main(String[] args) throws ClassNotFoundException, IOException{
+    public static void main(String[] args) throws ClassNotFoundException, IOException {
         // Create a single world instance to be shared by all clients
         World world = new World();
 
@@ -19,8 +25,10 @@ public class Server {
         System.out.println("Welcome to Robot World");
         System.out.println("World size: " + world.getWidth() + "x" + world.getHeight());
         System.out.println("Obstacles: " + world.getObstacles().size());
+        System.out.println("Available commands:");
+        System.out.println("robots - List all robots in the world\ndump - Show all world information");
 
-        //Start a separate thread for handling server console commands
+        // Start a separate thread for handling server console commands
         Thread consoleThread = new Thread(() -> {
             try {
                 handleServerConsole(world, s);
@@ -40,8 +48,9 @@ public class Server {
                     // Create a new thread for each client
                     Runnable r = new SimpleServer(socket, world);
                     Thread task = new Thread(r);
+                    clientThreads.add(task);
                     task.start();
-                }catch (SocketException ex) {
+                } catch (SocketException ex) {
                     System.out.println("Server socket closed. Exiting accept loop.");
                     break;
                 } catch (IOException ex) {
@@ -57,11 +66,11 @@ public class Server {
     }
 
     /**
-     * Handles commands entered directly on the server console
+     * Handles commands entered directly on the server console.
      */
     private static void handleServerConsole(World world, ServerSocket serverSocket) throws IOException {
         BufferedReader consoleReader = new BufferedReader(new InputStreamReader(System.in));
-        while (running){
+        while (running) {
             System.out.print(">> ");
             String commandString = consoleReader.readLine();
 
@@ -71,7 +80,7 @@ public class Server {
 
             Command command = CommandParser.parseServerCommand(commandString);
 
-            if (command == null){
+            if (command == null) {
                 System.out.println("Unknown command. Available commands: quit, robots, dump");
                 continue;
             }
@@ -98,13 +107,11 @@ public class Server {
                 System.exit(0);
             }
         }
-
     }
-
     // The following initialisation is REQUIRED for `flow` monitoring.
     // DO NOT REMOVE OR MODIFY THIS CODE.
     static {
         new Recorder().logRun();
     }
-}
 
+}
