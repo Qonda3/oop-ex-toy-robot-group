@@ -40,3 +40,25 @@ class ConfigTest {
         assertTrue(width > 0);
         assertTrue(height > 0);
     }
+
+    @Test
+    @DisplayName("Story: The Robot Specs - Reading robot configuration")
+    void testRobotConfiguration() {
+        // Given: A configuration instance
+        Config config = Config.getInstance();
+
+        // When: We read robot specifications
+        int visibility = config.getRobotVisibility();
+        int reloadTime = config.getReloadTime();
+        int repairTime = config.getRepairTime();
+        int maxShield = config.getMaxShieldStrength();
+        int maxShots = config.getMaxShots();
+
+        // Then: All values should be positive
+        assertTrue(visibility > 0);
+        assertTrue(reloadTime > 0);
+        assertTrue(repairTime > 0);
+        assertTrue(maxShield > 0);
+        assertTrue(maxShots > 0);
+    }
+
