@@ -1,0 +1,26 @@
+{
+  "world": {
+    "width": 10,
+    "height": 10
+  },
+  "robot": {
+    "visibility": 5,
+    "reloadTime": 2,
+    "repairTime": 1,
+    "maxShieldStrength": 3,
+    "maxShots": 3
+  },
+  "obstacles": [
+    {
+      "type": "MOUNTAIN",
+      "topLeft": {
+        "x": -2,
+        "y": 2
+      },
+      "bottomRight": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ]
+}
