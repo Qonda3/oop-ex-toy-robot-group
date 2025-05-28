@@ -105,4 +105,18 @@ class RobotTest {
         assertEquals(4, tank.getShots());
     }
 
+    @Test
+    @DisplayName("Story: Out of Ammo - Empty weapon")
+    void testRobotOutOfAmmo() {
+        // Given: A sniper with no ammunition
+        Robot sniper = new Robot("Empty", RobotType.SNIPER, 0, 0);
+        sniper.fire(); // Use the only shot
+        assertEquals(0, sniper.getShots());
 
+        // When: The robot tries to fire
+        boolean canFire = sniper.fire();
+
+        // Then: Shot should fail
+        assertFalse(canFire);
+        assertEquals(0, sniper.getShots());
+    }
