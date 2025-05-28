@@ -257,6 +257,36 @@
                 </executions>
             </plugin>
 
+            <!-- Maven Exec Plugin for running main classes -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.1</version>
+                <executions>
+                    <execution>
+                        <id>run-server</id>
+                        <goals>
+                            <goal>java</goal>
+                        </goals>
+                        <configuration>
+                            <mainClass>za.co.wethinkcode.robots.server.Server</mainClass>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>run-client</id>
+                        <goals>
+                            <goal>java</goal>
+                        </goals>
+                        <configuration>
+                            <mainClass>za.co.wethinkcode.robots.client.Client</mainClass>
+                        </configuration>
+                    </execution>
+                </executions>
+                <configuration>
+                    <mainClass>za.co.wethinkcode.robots.server.Server</mainClass>
+                </configuration>
+            </plugin>
+
             <!-- JaCoCo Plugin for test coverage -->
             <plugin>
                 <groupId>org.jacoco</groupId>
@@ -286,5 +316,7 @@
             </plugin>
         </plugins>
     </build>
+
+
 
 </project>
