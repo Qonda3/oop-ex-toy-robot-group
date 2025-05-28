@@ -90,5 +90,20 @@ class RobotTest {
         assertTrue(sniper.isDestroyed());
     }
 
+    @Test
+    @DisplayName("Story: The Marksman - Robot firing mechanics")
+    void testRobotFiring() {
+        // Given: A tank with full ammunition
+        Robot tank = new Robot("Artillery", RobotType.TANK, 0, 0);
+        assertEquals(5, tank.getShots());
+
+        // When: The robot fires
+        boolean canFire = tank.fire();
+
+        // Then: Shot should be successful and ammo reduced
+        assertTrue(canFire);
+        assertEquals(4, tank.getShots());
+    }
+
 
 
