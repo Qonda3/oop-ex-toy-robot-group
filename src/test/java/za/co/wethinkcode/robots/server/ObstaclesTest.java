@@ -38,3 +38,17 @@ class ObstacleTest {
     }
 
 
+    @Test
+    @DisplayName("Story: The Abyss - Deadly bottomless pit")
+    void testBottomlessPitObstacle() {
+        // Given: A bottomless pit obstacle
+        Obstacle pit = new Obstacle(7, 2, 9, 0, ObstacleType.BOTTOMLESS_PIT);
+
+        // When & Then: Pit should destroy robots but not block vision
+        assertFalse(pit.blocksMovement()); // Robots can enter but die
+        assertFalse(pit.blocksVision());
+        assertTrue(pit.destroysRobot());
+        assertEquals(ObstacleType.BOTTOMLESS_PIT, pit.getType());
+    }
+
+
