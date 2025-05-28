@@ -9,7 +9,10 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-
+/**
+ * Client for connecting to and controlling robots in the game world.
+ * Handles user input and communicates with the robot server via JSON messages.
+ */
 public class Client {
 
     public static final int PORT = 5000;
