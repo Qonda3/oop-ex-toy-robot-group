@@ -21,9 +21,8 @@ class StateCommandTest {
     @Test
     void testExecute() {
         // Simulate robot's state using Mockito
-        when(mockRobot.getX()).thenReturn(5);
-        when(mockRobot.getY()).thenReturn(10);
-        when(mockRobot.getDirection()).thenReturn("North");
+        when(mockRobot.getPosition().getX()).thenReturn(5);
+        when(mockRobot.getPosition().getY()).thenReturn(10);
 
         // Execute the StateCommand
         String result = stateCommand.execute(null, mockRobot);  // The world argument is not used here

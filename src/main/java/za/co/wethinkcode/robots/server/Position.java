@@ -1,4 +1,4 @@
-package World;
+package za.co.wethinkcode.robots.server;
 
 public class Position {
     private final int x;

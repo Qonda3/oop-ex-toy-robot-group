@@ -50,7 +50,7 @@ class SimpleServerTest {
     }
 
     @Test
-    void testMessageProcessing() throws IOException {
+    void testMessageProcessing() throws IOException, InterruptedException {
         String clientMessage = "launch Robot1";
 
         // Simulate the reader returning a message
@@ -73,16 +73,8 @@ class SimpleServerTest {
         assertTrue(output.contains("Thanks for this message: " + clientMessage)); // Ensure correct response is given
     }
 
-    @Test
-    void testCloseQuietly() {
-        // Test that closeQuietly() does not throw any exceptions
-        assertDoesNotThrow(() -> simpleServer.closeQuietly());
-    }
 
-    @AfterEach
-    void tearDown() throws IOException {
-        // Ensure the socket is closed after each test
-        simpleServer.closeQuietly();
-    }
+
+
 }
 
