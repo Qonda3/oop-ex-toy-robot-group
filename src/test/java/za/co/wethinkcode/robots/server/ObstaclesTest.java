@@ -24,4 +24,17 @@ class ObstacleTest {
         assertFalse(mountain.destroysRobot());
         assertEquals(ObstacleType.MOUNTAIN, mountain.getType());
     }
+    @Test
+    @DisplayName("Story: The Lake - Movement barrier with clear view")
+    void testLakeObstacle() {
+        // Given: A lake obstacle
+        Obstacle lake = new Obstacle(2, 8, 4, 6, ObstacleType.LAKE);
+
+        // When & Then: Lake should block movement but not vision
+        assertTrue(lake.blocksMovement());
+        assertFalse(lake.blocksVision());
+        assertFalse(lake.destroysRobot());
+        assertEquals(ObstacleType.LAKE, lake.getType());
+    }
+
 
