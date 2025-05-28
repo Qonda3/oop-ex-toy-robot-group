@@ -85,7 +85,6 @@ class CommandTest {
         assertEquals(-2, robot.getPosition().getY()); // Moved south
     }
 
-
     @Test
     @DisplayName("Story: The Turn - Changing direction")
     void testTurnCommand() {
@@ -167,10 +166,3 @@ class CommandTest {
         assertTrue(turnCmd instanceof TurnCommand, "Should be TurnCommand");
     }
 }
-
-
-
-
-
-
-
