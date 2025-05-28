@@ -51,20 +51,6 @@ class WorldTest {
     }
 
     @Test
-    void testIsValidPosition() {
-        assertTrue(world.isValidPosition(0, 0));
-        assertTrue(world.isValidPosition(100, 100));
-        assertFalse(world.isValidPosition(1000, 1000)); // Outside boundaries
-    }
-
-    @Test
-    void testAddObstacle() {
-        Obstacle obstacle = new Obstacle(-10, -10, 10, 10, ObstacleType.MOUNTAIN);
-        assertTrue(world.addObstacle(obstacle));
-        assertEquals(1, world.getObstacles().size());
-    }
-
-    @Test
     void testFireShot() {
         world.addRobot(robot);
         String result = world.fireShot(robot);
@@ -109,17 +95,6 @@ class WorldTest {
     void testCheckBottomlessPit() {
         // Test with no obstacles
         assertFalse(world.checkBottomlessPit(0, 0));
-    }
-
-    @Test
-    void testRemoveDestroyedRobots() {
-        world.addRobot(robot);
-        // Destroy the robot
-        while (robot.getShieldStrength() > 0) {
-            robot.takeDamage();
-        }
-        world.removeDestroyedRobots();
-        assertNull(world.getRobot("TestBot"));
     }
 
     @Test

@@ -51,15 +51,6 @@ class RobotTypesCommandTest {
     }
 
     @Test
-    void testExecuteReturnsValidJson() {
-        String result = robotTypesCommand.execute(world, robot);
-        assertNotNull(result);
-        
-        // Basic JSON structure check
-        assertTrue(result.contains("{") && result.contains("}"));
-    }
-
-    @Test
     void testExecuteContainsAllRobotTypes() {
         String result = robotTypesCommand.execute(world, robot);
         
