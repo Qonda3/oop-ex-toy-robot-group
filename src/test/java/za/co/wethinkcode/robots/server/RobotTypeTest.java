@@ -54,5 +54,22 @@ class RobotTest {
         assertEquals(5, tank.getVisibility());
     }
 
+    @Test
+    @DisplayName("Story: The First Battle - Robot takes damage")
+    void testRobotTakesDamage() {
+        // Given: A scout robot with full shields
+        Robot scout = new Robot("Explorer", RobotType.SCOUT, 0, 0);
+        assertEquals(5, scout.getShieldStrength());
+        assertFalse(scout.isDestroyed());
+
+        // When: The robot takes damage
+        boolean survived = scout.takeDamage();
+
+        // Then: Shield should be reduced but robot survives
+        assertTrue(survived);
+        assertEquals(4, scout.getShieldStrength());
+        assertFalse(scout.isDestroyed());
+    }
+
 
 
