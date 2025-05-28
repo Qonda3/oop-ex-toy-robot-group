@@ -13,11 +13,15 @@ public class Position {
         this.x = x;
         this.y = y;
     }
-
+    /**
+     * Gets the x coordinate.
+     */
     public int getX() {
         return x;
     }
-
+    /**
+     * Gets the y coordinate.
+     */
 
     public int getY() {
         return y;
