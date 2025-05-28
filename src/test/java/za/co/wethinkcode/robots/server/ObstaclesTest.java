@@ -68,3 +68,22 @@ class ObstacleTest {
         assertFalse(obstacle.contains(-2, 4)); // Too far right
         assertFalse(obstacle.contains(-4, 2)); // Too far down
     }
+
+    @Test
+    @DisplayName("Story: The Overlap - Obstacle collision detection")
+    void testObstacleOverlap() {
+        // Given: Two obstacles
+        Obstacle first = new Obstacle(-5, 5, -3, 3, ObstacleType.MOUNTAIN);
+        Obstacle overlapping = new Obstacle(-4, 4, -2, 2, ObstacleType.LAKE);
+        Obstacle separate = new Obstacle(1, 5, 3, 3, ObstacleType.MOUNTAIN);
+
+        // When & Then: Overlapping obstacles should be detected
+        assertTrue(first.overlaps(overlapping));
+        assertTrue(overlapping.overlaps(first));
+
+        // And separate obstacles should not overlap
+        assertFalse(first.overlaps(separate));
+        assertFalse(separate.overlaps(first));
+    }
+}
+
