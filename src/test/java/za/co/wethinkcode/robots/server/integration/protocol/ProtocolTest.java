@@ -28,3 +28,19 @@ class ProtocolTest {
         assertEquals("SNIPER", request.getArgumentAsString(0));
     }
 
+    @Test
+    @DisplayName("Story: The Transmission - Request JSON serialization")
+    void testRequestSerialization() throws Exception {
+        // Given: A request object
+        Request request = new Request("Sniper1", "forward", Arrays.asList(5));
+
+        // When: We serialize to JSON
+        String json = request.toJson();
+
+        // Then: JSON should contain all fields
+        assertTrue(json.contains("\"robot\":\"Sniper1\""));
+        assertTrue(json.contains("\"command\":\"forward\""));
+        assertTrue(json.contains("\"arguments\":[5]"));
+    }
+
+
