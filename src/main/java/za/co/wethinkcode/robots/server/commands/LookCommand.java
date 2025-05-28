@@ -9,7 +9,6 @@ import java.util.HashMap;
 import java.util.ArrayList;
 
 /**
- * Implements the look command for robots in the simulation.
  * This command allows a robot to see what objects are visible in its line of sight.
  * The robot can only see in the four cardinal directions (NORTH, SOUTH, EAST, WEST).
  */

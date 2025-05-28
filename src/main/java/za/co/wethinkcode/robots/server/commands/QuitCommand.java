@@ -5,8 +5,14 @@ import za.co.wethinkcode.robots.server.world.World;
 
 import java.util.HashMap;
 import java.util.Map;
+/**
+ * Handles the quit command when a robot wants to disconnect from the server.
+ */
 
 public class QuitCommand implements Command {
+    /**
+     * Executes the quit command and sends a goodbye message.
+     */
     @Override
     public String execute(World world, Robot robot) {
         try {

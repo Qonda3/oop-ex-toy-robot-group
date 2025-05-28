@@ -10,6 +10,9 @@ import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
+/**
+ * Represents the game world. Manages its size, robots, and obstacles.
+ */
 public class World {
     private final int width;
     private final int height;
