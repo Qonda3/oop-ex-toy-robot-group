@@ -50,4 +50,21 @@ class WorldTest {
         assertEquals(scout, world.getRobot("Pioneer"));
     }
 
+    @Test
+    @DisplayName("Story: No Duplicates - Preventing duplicate robot names")
+    void testPreventDuplicateRobotNames() {
+        // Given: A world with one robot
+        Robot first = new Robot("Duplicate", RobotType.SCOUT, 0, 0);
+        world.addRobot(first);
+
+        // When: We try to add another robot with the same name
+        Robot second = new Robot("Duplicate", RobotType.TANK, 1, 1);
+        boolean added = world.addRobot(second);
+
+        // Then: Second robot should be rejected
+        assertFalse(added);
+        assertEquals(1, world.getRobotNames().size());
+    }
+
+
 
