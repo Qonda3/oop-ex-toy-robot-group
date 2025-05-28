@@ -85,3 +85,20 @@ class CommandTest {
         assertEquals(-2, robot.getPosition().getY()); // Moved south
     }
 
+
+    @Test
+    @DisplayName("Story: The Turn - Changing direction")
+    void testTurnCommand() {
+        // Given: A turn right command
+        TurnCommand command = new TurnCommand("right");
+        assertEquals(Direction.NORTH, robot.getCurrentDirection());
+
+        // When: We execute the turn command
+        String result = command.execute(world, robot);
+
+        // Then: Robot should face east
+        assertTrue(result.contains("\"result\":\"OK\""));
+        assertEquals(Direction.EAST, robot.getCurrentDirection());
+    }
+
+
