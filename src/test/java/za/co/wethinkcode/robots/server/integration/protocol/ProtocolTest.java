@@ -95,3 +95,17 @@ class ProtocolTest {
         assertTrue(response.getState().containsKey("direction"));
         assertTrue(response.getState().containsKey("shields"));
     }
+
+    @Test
+    @DisplayName("Story: The Error - Error response creation")
+    void testErrorResponse() {
+        // Given: An error message
+        String errorMessage = "Invalid command";
+
+        // When: We create an error response
+        Response response = Response.createErrorResponse(errorMessage);
+
+        // Then: Response should indicate error
+        assertEquals("ERROR", response.getResult());
+        assertEquals(errorMessage, response.getData().get("message"));
+    }
