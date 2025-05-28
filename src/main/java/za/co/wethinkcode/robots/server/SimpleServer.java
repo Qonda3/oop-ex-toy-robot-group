@@ -29,7 +29,10 @@ public class SimpleServer implements Runnable {
     private Robot currentRobot;
     private final Socket socket;
     private final ObjectMapper objectMapper = new ObjectMapper();
-
+    /**
+     * Sets up a new server instance for a client connection.
+     * Initializes input/output streams and logs the connection.
+     */
     public SimpleServer(Socket socket, World world) throws IOException {
         this.world = world;
         this.socket = socket;
@@ -40,7 +43,10 @@ public class SimpleServer implements Runnable {
         in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
         System.out.println("Waiting for client...");
     }
-
+    /**
+     * Main server loop that handles client requests.
+     * Sends welcome message, processes commands, and manages robot state.
+     */
     public void run() {
         try {
             String messageFromClient;
@@ -60,7 +66,7 @@ public class SimpleServer implements Runnable {
                     // Parse the JSON request
                     Request request = Request.fromJson(messageFromClient);
 
-                    // Parse and execute command
+
                     Command command = CommandParser.parse(request);
 
                     if (command == null) {
@@ -93,7 +99,7 @@ public class SimpleServer implements Runnable {
                     String result = command.execute(world, currentRobot);
                     out.println(result);
 
-                    // Check if quit command
+
                     if (command instanceof QuitCommand) {
                         running = false;
                     }
@@ -113,6 +119,10 @@ public class SimpleServer implements Runnable {
             closeQuietly();
         }
     }
+    /**
+     * Safely closes all connection resources without throwing exceptions.
+     * Called when the client disconnects or an error occurs.
+     */
 
     private void closeQuietly() {
         try {

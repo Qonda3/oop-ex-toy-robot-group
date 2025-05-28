@@ -36,7 +36,7 @@ public class CommandParser {
                     return new LaunchCommand(robotName); // Default to SCOUT
                 }
             case "forward":
-                // Forward command requires steps argument
+
                 try {
                     Integer steps = request.getArgumentAsInt(0);
                     if (steps == null) {
@@ -47,7 +47,7 @@ public class CommandParser {
                     return null;
                 }
             case "back":
-                // Back command requires steps argument
+
                 try {
                     Integer steps = request.getArgumentAsInt(0);
                     if (steps == null) {
@@ -69,7 +69,7 @@ public class CommandParser {
             case "reload":
                 return new ReloadCommand();
             default:
-                return null; // Unknown command
+                return null;
         }
     }
 
