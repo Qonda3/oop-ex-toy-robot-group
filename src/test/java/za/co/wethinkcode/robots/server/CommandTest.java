@@ -41,3 +41,16 @@ class CommandTest {
         assertEquals(RobotType.SNIPER, world.getRobot("Sniper1").getRobotType());
     }
 
+    @Test
+    @DisplayName("Story: Invalid Launch - Wrong robot type")
+    void testInvalidRobotTypeLaunch() {
+        // Given: A launch command with invalid robot type
+        LaunchCommand command = new LaunchCommand("Invalid", "WIZARD");
+
+        // When: We execute the launch command
+        String result = command.execute(world, null);
+
+        // Then: Command should fail with error
+        assertTrue(result.contains("\"result\":\"ERROR\""));
+        assertTrue(result.contains("Invalid robot type"));
+    }
