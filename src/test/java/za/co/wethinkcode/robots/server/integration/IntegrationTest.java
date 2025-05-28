@@ -187,3 +187,31 @@ class IntegrationTest {
         assertFalse(tankSeesTarget, "Tank should NOT see target at distance 6 (vision 5)");
         assertTrue(scoutSeesTarget, "Scout should see target at distance 6 (vision 12)");
     }
+
+    @Test
+    @DisplayName("Epic: The Repair Shop - Robot maintenance cycle")
+    void testRobotMaintenanceCycle() throws Exception {
+        // Given: A damaged robot
+        Robot tank = new Robot("Wounded", RobotType.TANK, 0, 0);
+        world.addRobot(tank);
+
+        // Damage the robot
+        tank.takeDamage();
+        tank.takeDamage();
+        int damagedShield = tank.getShieldStrength();
+        assertTrue(damagedShield < tank.getMaxShieldStrength());
+
+        // When: Robot repairs itself
+        RepairCommand repairCommand = new RepairCommand();
+        String repairResult = repairCommand.execute(world, tank);
+
+        // Then: Robot should start repairing
+        assertTrue(repairResult.contains("\"result\":\"OK\""));
+        assertTrue(repairResult.contains("Repairing"));
+        assertTrue(tank.isRepairing());
+
+        // And when repair completes (simulate time passing)
+        tank.setRepairing(false);
+        tank.repairShield();
+        assertEquals(tank.getMaxShieldStrength(), tank.getShieldStrength());
+    }
