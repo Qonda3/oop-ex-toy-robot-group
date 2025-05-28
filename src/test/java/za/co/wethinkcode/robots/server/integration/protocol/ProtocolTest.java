@@ -75,4 +75,23 @@ class ProtocolTest {
         assertEquals("Ready", response.getData().get("message"));
     }
 
+    @Test
+    @DisplayName("Story: The Success - Success response with robot state")
+    void testSuccessResponse() {
+        // Given: A robot and some data
+        za.co.wethinkcode.robots.server.Robot robot =
+                new za.co.wethinkcode.robots.server.Robot("TestBot",
+                        za.co.wethinkcode.robots.server.RobotType.SCOUT, 5, 5);
+        Map<String, Object> data = new HashMap<>();
+        data.put("message", "Command executed");
 
+        // When: We create a success response
+        Response response = Response.createSuccessResponse(data, robot);
+
+        // Then: Response should include robot state
+        assertEquals("OK", response.getResult());
+        assertNotNull(response.getState());
+        assertTrue(response.getState().containsKey("position"));
+        assertTrue(response.getState().containsKey("direction"));
+        assertTrue(response.getState().containsKey("shields"));
+    }
