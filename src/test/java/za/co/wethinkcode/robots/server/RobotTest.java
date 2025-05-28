@@ -37,3 +37,21 @@ class RobotTest {
         assertEquals(new Position(0, 0).getX(), sniper.getPosition().getX());
         assertEquals(new Position(0, 0).getY(), sniper.getPosition().getY());
     }
+
+    @Test
+    @DisplayName("Story: Creating a Tank - Unstoppable force")
+    void testCreateTankRobot() {
+        // Given: We want to create a tank robot
+        // When: We create a tank named "Bulldozer"
+        Robot tank = new Robot("Bulldozer", RobotType.TANK, 5, 5);
+
+        // Then: It should have tank characteristics
+        assertEquals("Bulldozer", tank.getName());
+        assertEquals(RobotType.TANK, tank.getRobotType());
+        assertEquals(2, tank.getShotDistance());
+        assertEquals(5, tank.getMaxShots());
+        assertEquals(8, tank.getMaxShieldStrength());
+        assertEquals(5, tank.getVisibility());
+    }
+
+
