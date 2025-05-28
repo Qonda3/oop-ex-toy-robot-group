@@ -70,3 +70,18 @@ class CommandTest {
         assertEquals(3, robot.getPosition().getY()); // Moved north
     }
 
+    @Test
+    @DisplayName("Story: The Retreat - Backward movement command")
+    void testBackCommand() {
+        // Given: A back command for 2 steps
+        BackCommand command = new BackCommand(2);
+
+        // When: We execute the command
+        String result = command.execute(world, robot);
+
+        // Then: Robot should move backward
+        assertTrue(result.contains("\"result\":\"OK\""));
+        assertTrue(result.contains("Done"));
+        assertEquals(-2, robot.getPosition().getY()); // Moved south
+    }
+
