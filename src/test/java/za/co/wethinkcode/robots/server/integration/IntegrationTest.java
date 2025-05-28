@@ -116,3 +116,20 @@ class IntegrationTest {
         assertEquals(-6, scout.getPosition().getX()); // Should not have moved
     }
 
+    @Test
+    @DisplayName("Epic: The Pit of Despair - Bottomless pit encounter")
+    void testBottomlessPitEncounter() throws Exception {
+        // Given: A robot positioned to fall into the bottomless pit
+        Robot victim = new Robot("Unlucky", RobotType.SCOUT, 8, 3);
+        world.addRobot(victim);
+
+        // When: Robot moves south into the pit (pit is at 7,2 to 9,0)
+        victim.setDirection(Direction.SOUTH);
+        ForwardCommand moveCommand = new ForwardCommand(2); // Move 2 steps south to (8,1)
+        String result = moveCommand.execute(world, victim);
+
+        // Then: Robot should fall into the pit and be destroyed
+        assertTrue(result.contains("\"result\":\"OK\""));
+        assertTrue(result.contains("bottomless pit") || victim.isDestroyed());
+        assertTrue(victim.isDestroyed());
+    }
