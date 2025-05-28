@@ -34,3 +34,20 @@ class WorldTest {
         assertTrue(testWorld.getRobotNames().isEmpty());
     }
 
+    @Test
+    @DisplayName("Story: The First Inhabitant - Adding robots to world")
+    void testAddRobotToWorld() {
+        // Given: An empty world and a scout robot
+        Robot scout = new Robot("Pioneer", RobotType.SCOUT, 0, 0);
+
+        // When: We add the robot to the world
+        boolean added = world.addRobot(scout);
+
+        // Then: Robot should be successfully added
+        assertTrue(added);
+        assertEquals(1, world.getRobotNames().size());
+        assertEquals("Pioneer", world.getRobotNames().get(0));
+        assertEquals(scout, world.getRobot("Pioneer"));
+    }
+
+
