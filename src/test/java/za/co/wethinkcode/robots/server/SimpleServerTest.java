@@ -2,6 +2,7 @@ package za.co.wethinkcode.robots.server;
 
 import org.junit.jupiter.api.*;
 import org.mockito.*;
+import za.co.wethinkcode.robots.SimpleServer;
 
 import java.io.*;
 import java.net.*;

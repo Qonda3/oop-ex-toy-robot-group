@@ -1,4 +1,9 @@
-package za.co.wethinkcode.robots.server;
+package za.co.wethinkcode.robots.server.commands;
+
+import za.co.wethinkcode.robots.server.robots.Robot;
+import za.co.wethinkcode.robots.server.world.World;
+import za.co.wethinkcode.robots.server.basic.Direction;
+import za.co.wethinkcode.robots.server.basic.Position;
 
 import java.util.List;
 
