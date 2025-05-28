@@ -153,4 +153,3 @@ class RobotTest {
         assertEquals(8, tank.getShieldStrength());
     }
 }
-
