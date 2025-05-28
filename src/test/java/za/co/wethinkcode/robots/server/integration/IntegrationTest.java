@@ -55,3 +55,15 @@ class IntegrationTest {
         int initialY = sniper.getPosition().getY();
         ForwardCommand moveCommand = new ForwardCommand(2);
         String moveResult = moveCommand.execute(world, sniper);
+
+        // Then: Sniper should move to a new position
+        assertTrue(moveResult.contains("\"result\":\"OK\""));
+        assertEquals(initialY + 2, sniper.getPosition().getY());
+
+        // Chapter 4: The Battle
+        FireCommand fireCommand = new FireCommand();
+        String fireResult = fireCommand.execute(world, sniper);
+
+        // Then: Sniper should fire successfully
+        assertTrue(fireResult.contains("\"result\":\"OK\""));
+        assertEquals(0, sniper.getShots()); // Sniper only has 1 shot
