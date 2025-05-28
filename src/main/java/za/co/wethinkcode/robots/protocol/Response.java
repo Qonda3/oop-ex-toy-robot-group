@@ -1,8 +1,8 @@
 package za.co.wethinkcode.robots.protocol;
 
 import org.json.JSONObject;
-import za.co.wethinkcode.robots.server.Position;
-import za.co.wethinkcode.robots.server.Robot;
+import za.co.wethinkcode.robots.server.basic.Position;
+import za.co.wethinkcode.robots.server.robots.Robot;
 
 import java.util.HashMap;
 import java.util.Iterator;
@@ -53,12 +53,24 @@ public class Response {
         }
 
         Map<String, Object> state = new HashMap<>();
-        Position position = (Position) robot.getPosition();
+        Position position = robot.getPosition();
         state.put("position", new int[]{position.getX(), position.getY()});
         state.put("direction", robot.getCurrentDirection().toString());
-        state.put("shields", 5); // Default value for now
+
+        // Enhanced state with combat information
+        state.put("shields", robot.getShieldStrength());
         state.put("shots", robot.getShots());
-        state.put("status", robot.isReloading() ? "RELOAD" : (robot.isRepairing() ? "REPAIR" : "NORMAL"));
+
+        // Status based on current robot state
+        String status = "NORMAL";
+        if (robot.isDestroyed()) {
+            status = "DESTROYED";
+        } else if (robot.isReloading()) {
+            status = "RELOAD";
+        } else if (robot.isRepairing()) {
+            status = "REPAIR";
+        }
+        state.put("status", status);
 
         return new Response("OK", data, state);
     }
@@ -162,5 +174,3 @@ public class Response {
         this.state = state;
     }
 }
-
-

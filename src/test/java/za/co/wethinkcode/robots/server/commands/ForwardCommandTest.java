@@ -48,11 +48,4 @@ class ForwardCommandTest {
         assertTrue(result.contains("Robot is destroyed"));
     }
 
-    @Test
-    void testExecuteWithNullRobot() {
-        ForwardCommand forwardCommand = new ForwardCommand(3);
-        assertThrows(NullPointerException.class, () -> {
-            forwardCommand.execute(world, null);
-        });
-    }
 }

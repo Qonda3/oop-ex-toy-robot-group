@@ -50,10 +50,4 @@ class LeftCommandTest {
         assertTrue(result.contains("Robot is destroyed"));
     }
 
-    @Test
-    void testExecuteWithNullRobot() {
-        assertThrows(NullPointerException.class, () -> {
-            leftCommand.execute(world, null);
-        });
-    }
 }

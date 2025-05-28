@@ -21,8 +21,6 @@ public class SimpleClient {
         System.out.println("  launch NAME - Launch a robot with the given name");
         System.out.println("  look - See what's around your robot");
         System.out.println("  state - Get the current state of your robot");
-        System.out.println("  robots - List all robots in the world");
-        System.out.println("  dump - Show all world information");
         System.out.println("  quit - Exit the program");
     }
 
@@ -38,18 +36,6 @@ public class SimpleClient {
 
                 String messageFromServer = in.readLine();
                 System.out.println("Server: " + messageFromServer);
-
-                // Handle multi-line responses
-                if (inputLine.equalsIgnoreCase("state") ||
-                        inputLine.equalsIgnoreCase("look") ||
-                        inputLine.equalsIgnoreCase("dump") ||
-                        inputLine.equalsIgnoreCase("robots")) {
-                    String line;
-                    while ( in.ready() && (line = in.readLine()) != null) {
-                        if (line.isEmpty()) break;
-                        System.out.println("Server: " + line);
-                    }
-                }
 
                 if (inputLine.equalsIgnoreCase("quit")){
                     running = false;

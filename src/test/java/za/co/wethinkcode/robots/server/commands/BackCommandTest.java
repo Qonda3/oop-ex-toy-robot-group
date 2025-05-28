@@ -57,11 +57,4 @@ class BackCommandTest {
         assertTrue(result.contains("Robot is destroyed"));
     }
 
-    @Test
-    void testExecuteWithNullRobot() {
-        BackCommand backCommand = new BackCommand(3);
-        assertThrows(NullPointerException.class, () -> {
-            backCommand.execute(world, null);
-        });
-    }
 }

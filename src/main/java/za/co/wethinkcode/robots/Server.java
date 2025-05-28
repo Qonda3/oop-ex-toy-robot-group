@@ -1,6 +1,8 @@
-package za.co.wethinkcode.robots.server;
+package za.co.wethinkcode.robots;
 
 import za.co.wethinkcode.flow.Recorder;
+import za.co.wethinkcode.robots.server.*;
+
 import java.net.*;
 import java.io.*;
 import java.util.ArrayList;
@@ -19,6 +21,8 @@ public class Server {
         System.out.println("Welcome to Robot World");
         System.out.println("World size: " + world.getWidth() + "x" + world.getHeight());
         System.out.println("Obstacles: " + world.getObstacles().size());
+        System.out.println("Available commands:");
+        System.out.println("robots - List all robots in the world\ndump - Show all world information");
 
         //Start a separate thread for handling server console commands
         Thread consoleThread = new Thread(() -> {

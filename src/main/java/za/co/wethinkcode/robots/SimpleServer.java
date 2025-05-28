@@ -1,4 +1,6 @@
-package za.co.wethinkcode.robots.server;
+package za.co.wethinkcode.robots;
+
+import za.co.wethinkcode.robots.server.*;
 
 import java.io.*;
 import java.net.*;

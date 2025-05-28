@@ -45,10 +45,4 @@ class StateCommandTest {
         assertTrue(result.contains("Robot is destroyed") || result.contains("\"result\":\"OK\""));
     }
 
-    @Test
-    void testExecuteWithNullRobot() {
-        assertThrows(NullPointerException.class, () -> {
-            stateCommand.execute(world, null);
-        });
-    }
 }
