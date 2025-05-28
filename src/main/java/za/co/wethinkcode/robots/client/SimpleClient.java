@@ -37,18 +37,6 @@ public class SimpleClient {
                 String messageFromServer = in.readLine();
                 System.out.println("Server: " + messageFromServer);
 
-                // Handle multi-line responses
-                if (inputLine.equalsIgnoreCase("state") ||
-                        inputLine.equalsIgnoreCase("look") ||
-                        inputLine.equalsIgnoreCase("dump") ||
-                        inputLine.equalsIgnoreCase("robots")) {
-                    String line;
-                    while ( in.ready() && (line = in.readLine()) != null) {
-                        if (line.isEmpty()) break;
-                        System.out.println("Server: " + line);
-                    }
-                }
-
                 if (inputLine.equalsIgnoreCase("quit")){
                     running = false;
                 }
