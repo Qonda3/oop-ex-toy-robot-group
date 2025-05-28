@@ -30,7 +30,7 @@ public class Client {
 
         // Display available commands
         System.out.println("\nAvailable commands:");
-        System.out.println("  launch NAME - Launch a robot with the given name");
+        System.out.println("  launch NAME TYPE - Launch a robot with name and type (SNIPER, TANK, SCOUT)");
         System.out.println("  look - See what's around your robot");
         System.out.println("  state - Get the current state of your robot");
         System.out.println("  forward STEPS - Move forward by STEPS steps");
@@ -40,6 +40,10 @@ public class Client {
         System.out.println("  repair - Repair the robot's shields");
         System.out.println("  reload - Reload the robot's weapon");
         System.out.println("  quit - Exit the program");
+        System.out.println("\nRobot Types:");
+        System.out.println("  SNIPER - Long range (5), few shots (1), low shield (3), high vision (8)");
+        System.out.println("  TANK   - Short range (2), many shots (5), high shield (8), low vision (5)");
+        System.out.println("  SCOUT  - Balanced stats, high vision (12)");
     }
 
     public void connect() {
@@ -63,14 +67,15 @@ public class Client {
                     continue;
                 }
 
-                // Handle launch command
-                if (command.equals("launch") && parts.length > 1) {
+                // Handle launch command with robot type
+                if (command.equals("launch") && parts.length >= 2) {
                     robotName = parts[1];
                     List<Object> args = new ArrayList<>();
-                    // Add default arguments for robot type, shield strength, and max shots
-                    args.add("default");
-                    args.add(5);
-                    args.add(3);
+                    if (parts.length >= 3) {
+                        args.add(parts[2].toUpperCase()); // Robot type
+                    } else {
+                        args.add("SCOUT"); // Default to scout
+                    }
                     sendRequest(createRequest(command, args));
                 }
                 // Handle turn command
