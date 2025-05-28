@@ -110,7 +110,9 @@ public class Client {
             throw new RuntimeException(e);
         }
     }
-
+    /**
+     * Creates a request object with the robot name, command, and arguments.
+     */
     private Request createRequest(String command, List<Object> args) {
         return new Request(robotName, command, args);
     }
@@ -124,7 +126,10 @@ public class Client {
             System.err.println("Error sending request: " + e.getMessage());
         }
     }
-
+    /**
+     * Parses and displays the server response in a readable format.
+     * Shows result, data, and state information if available.
+     */
     private void displayResponse(String jsonResponse) {
         try {
             Response response = Response.fromJson(jsonResponse);
@@ -148,7 +153,9 @@ public class Client {
             System.out.println("Server: " + jsonResponse);
         }
     }
-
+    /**
+     * Entry point - connects to the robot server and starts the client.
+     */
     public static void main(String[] args) throws ClassNotFoundException, IOException {
         try {
             Socket socket = new Socket("10.200.109.142", PORT);
