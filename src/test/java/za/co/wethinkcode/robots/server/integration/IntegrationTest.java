@@ -67,3 +67,12 @@ class IntegrationTest {
         // Then: Sniper should fire successfully
         assertTrue(fireResult.contains("\"result\":\"OK\""));
         assertEquals(0, sniper.getShots()); // Sniper only has 1 shot
+
+        // Chapter 5: The Reload
+        ReloadCommand reloadCommand = new ReloadCommand();
+        String reloadResult = reloadCommand.execute(world, sniper);
+
+        // Then: Sniper should start reloading
+        assertTrue(reloadResult.contains("\"result\":\"OK\""));
+        assertTrue(sniper.isReloading());
+    }
