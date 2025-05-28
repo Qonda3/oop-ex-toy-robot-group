@@ -109,3 +109,23 @@ class ProtocolTest {
         assertEquals("ERROR", response.getResult());
         assertEquals(errorMessage, response.getData().get("message"));
     }
+
+    @Test
+    @DisplayName("Story: The Echo - Response JSON round trip")
+    void testResponseSerialization() throws Exception {
+        // Given: A response object
+        Map<String, Object> data = new HashMap<>();
+        data.put("message", "Test message");
+        Response original = new Response("OK", data);
+
+        // When: We serialize and deserialize
+        String json = original.toJson();
+        Response deserialized = Response.fromJson(json);
+
+        // Then: Objects should be equivalent
+        assertEquals(original.getResult(), deserialized.getResult());
+        assertEquals(original.getData().get("message"),
+                deserialized.getData().get("message"));
+    }
+}
+
