@@ -156,3 +156,34 @@ class IntegrationTest {
         assertNotNull(world.getRobot("Fortress"));
         assertEquals(RobotType.TANK, world.getRobot("Fortress").getRobotType());
     }
+
+    @Test
+    @DisplayName("Epic: The Vision Test - Different robot vision ranges")
+    void testRobotVisionDifferences() throws Exception {
+        // Given: Robots with different vision capabilities at separate positions
+        Robot sniper = new Robot("Eagle", RobotType.SNIPER, 0, 0);    // Vision: 8
+        Robot tank = new Robot("Mole", RobotType.TANK, 1, 0);         // Vision: 5
+        Robot scout = new Robot("Hawk", RobotType.SCOUT, 2, 0);       // Vision: 12
+
+        // And a target at distance 6 (within sniper and scout vision, outside tank vision)
+        Robot target = new Robot("Target", RobotType.SCOUT, 0, 6);   // 6 steps north of sniper
+
+        world.addRobot(sniper);
+        world.addRobot(tank);
+        world.addRobot(scout);
+        world.addRobot(target);
+
+        // When: Each robot looks around
+        var sniperVision = world.look(sniper);
+        var tankVision = world.look(tank);
+        var scoutVision = world.look(scout);
+
+        // Then: Vision should work according to capabilities
+        boolean sniperSeesTarget = sniperVision.stream().anyMatch(s -> s.contains("Target"));
+        boolean tankSeesTarget = tankVision.stream().anyMatch(s -> s.contains("Target"));
+        boolean scoutSeesTarget = scoutVision.stream().anyMatch(s -> s.contains("Target"));
+
+        assertTrue(sniperSeesTarget, "Sniper should see target at distance 6 (vision 8)");
+        assertFalse(tankSeesTarget, "Tank should NOT see target at distance 6 (vision 5)");
+        assertTrue(scoutSeesTarget, "Scout should see target at distance 6 (vision 12)");
+    }
