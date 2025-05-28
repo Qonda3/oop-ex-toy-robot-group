@@ -15,3 +15,16 @@ import java.util.Map;
  */
 class ProtocolTest {
 
+    @Test
+    @DisplayName("Story: The Message - Request creation and serialization")
+    void testRequestCreation() {
+        // Given: A request with robot name, command, and arguments
+        Request request = new Request("TestBot", "launch", Arrays.asList("SNIPER"));
+
+        // When & Then: Request should have correct properties
+        assertEquals("TestBot", request.getRobot());
+        assertEquals("launch", request.getCommand());
+        assertEquals(1, request.getArguments().size());
+        assertEquals("SNIPER", request.getArgumentAsString(0));
+    }
+
