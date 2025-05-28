@@ -51,4 +51,20 @@ class ObstacleTest {
         assertEquals(ObstacleType.BOTTOMLESS_PIT, pit.getType());
     }
 
+    @Test
+    @DisplayName("Story: The Collision - Obstacle position checking")
+    void testObstacleContains() {
+        // Given: A rectangular obstacle from (-5,5) to (-3,3)
+        Obstacle obstacle = new Obstacle(-5, 5, -3, 3, ObstacleType.MOUNTAIN);
 
+        // When & Then: Points inside should be contained
+        assertTrue(obstacle.contains(-4, 4));
+        assertTrue(obstacle.contains(-5, 5)); // Top-left corner
+        assertTrue(obstacle.contains(-3, 3)); // Bottom-right corner
+
+        // And points outside should not be contained
+        assertFalse(obstacle.contains(-6, 4)); // Too far left
+        assertFalse(obstacle.contains(-4, 6)); // Too far up
+        assertFalse(obstacle.contains(-2, 4)); // Too far right
+        assertFalse(obstacle.contains(-4, 2)); // Too far down
+    }
